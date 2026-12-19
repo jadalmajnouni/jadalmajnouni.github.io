@@ -117,26 +117,6 @@
         <div class="meta"><span><b>Methods</b> Gillespie SSA, chemical Langevin SDE (Euler–Maruyama), branching processes</span><span class="go">Read the write-up <span class="arr" aria-hidden="true">→</span></span></div>
       </div>
     </a>
-
-    <a class="plate" href="antibiotic.html">
-      <div class="thumb"><div class="scene-box" id="t2" data-aria="Animated illustration of the model"></div><div class="t">A week of dosing replayed from the model: the right dose clears, a low dose breeds resistance.</div></div>
-      <div class="text">
-        <div class="eyebrow">02 · Infectious disease</div>
-        <h3>Dosing antibiotics with the immune system in the loop</h3>
-        <p>A PK/PD model with sensitive and resistant bacteria and a saturating innate immune response. Across 500 dosing regimens, a working immune system cut the drug needed for safe clearance 12-fold, and the requirement jumped 4.6-fold between 80% and 60% immune strength.</p>
-        <div class="meta"><span><b>Methods</b> ODE model, RK4 integration, regimen grid search, mutant selection window</span><span class="go">Read the write-up <span class="arr" aria-hidden="true">→</span></span></div>
-      </div>
-    </a>
-
-    <a class="plate" href="radiotherapy.html">
-      <div class="thumb"><div class="scene-box" id="t3" data-aria="Animated illustration of the model"></div><div class="t">One beam per fraction. Six large fractions give the tumor more dose at the same healthy-tissue limit.</div></div>
-      <div class="text">
-        <div class="eyebrow">03 · Radiation oncology</div>
-        <h3>How many fractions? Choosing a radiotherapy schedule with the linear-quadratic model</h3>
-        <p>Maximizes tumor dose at a fixed limit on late healthy-tissue damage. The optimizer recovers the direction of recent practice: about 6 large fractions for prostate, near-indifference for breast, and a 16-fraction head and neck course that finishes before tumor repopulation begins.</p>
-        <div class="meta"><span><b>Methods</b> LQ model, constrained optimization, analytical boundary check</span><span class="go">Read the write-up <span class="arr" aria-hidden="true">→</span></span></div>
-      </div>
-    </a>
   </section>
 
   <section id="background">
@@ -158,12 +138,8 @@
 <script src="assets/site.js"></script>
 <script>
 (async function () {
-  const { line, css } = Charts;
-  const [V, A, R] = await Promise.all(["viral", "antibiotic", "radiotherapy"].map((n) => fetch("data/" + n + ".json").then((r) => r.json())));
+  const V = await fetch("data/viral.json").then((r) => r.json());
   Scenes.mount(document.getElementById("t1"), "virus", V);
-  Scenes.mount(document.getElementById("t2"), "antibiotic", A);
-  Scenes.mount(document.getElementById("t3"), "radio", R);
-
 })();
 </script>
 </body></html>
