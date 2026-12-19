@@ -31,7 +31,7 @@
   .proj { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px 26px; margin-top: 30px; align-items: start; }
   .proj > a { display: block; overflow: hidden; border-radius: 3px; background: var(--bg); }
   [data-theme="dark"] .proj img.plot { filter: invert(0.915) hue-rotate(180deg); }
-  .proj > a:has(.plot) { border: 1px solid var(--rule); }
+  .proj > a:has(.plot), .proj > a:has(.plain) { border: 1px solid var(--rule); }
   .proj img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; transition: transform 500ms var(--ease); }
   .proj:hover img { transform: scale(1.04); }
   .proj h3 { margin: -0.15em 0 0.35em; font-size: 1.12rem; letter-spacing: -0.012em; }
@@ -69,7 +69,7 @@
     <h2>Projects</h2>
 
     <article class="proj">
-      <a href="striker.html" tabindex="-1" aria-hidden="true"><img src="assets/projects/striker/prototype-printed.jpg" alt="" width="900" height="1374" style="object-position:50% 62%"></a>
+      <a href="striker.html" tabindex="-1" aria-hidden="true"><img class="plain" src="assets/projects/striker/cad-thumb.png" alt="" width="800" height="800"></a>
       <div>
         <h3><a href="striker.html">A spring-loaded striker that clears air bubbles from syringes</a></h3>
         <p>A handheld device for a Duke Neurosurgery client that replaces flicking a syringe by hand with the same tap on every press. Across three operators it cleared bubbles in 41 of 42 trials, where hand flicking failed for all three. A small computer vision tool measures the leftover air from a phone photo.</p>
