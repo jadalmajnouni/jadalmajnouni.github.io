@@ -5,9 +5,9 @@
 <meta property="og:site_name" content="Jad Almajnouni">
 <meta property="og:title" content="How many radiation fractions? A linear-quadratic optimizer">
 <meta property="og:description" content="Finds the schedule that gives the tumor the most effective dose at a fixed healthy-tissue limit. Recovers recent practice: about 6 fractions for prostate, near-indifference for breast, 16 for head and neck.">
-<link rel="canonical" href="https://jadmycrazy.github.io/radiotherapy.html">
-<meta property="og:url" content="https://jadmycrazy.github.io/radiotherapy.html">
-<meta property="og:image" content="https://jadmycrazy.github.io/assets/og/radiotherapy-2x.png">
+<link rel="canonical" href="https://jadalmajnouni.github.io/radiotherapy.html">
+<meta property="og:url" content="https://jadalmajnouni.github.io/radiotherapy.html">
+<meta property="og:image" content="https://jadalmajnouni.github.io/assets/og/radiotherapy-2x.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1254">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,10 +15,12 @@
 {{BAR}}
 <main id="main" class="wrap article-body" data-life="article">
   <header class="article-head intro has-scene">
-    <div class="head-text">
+    <div class="head-title">
     <div class="eyebrow">Project 03 · Optimization · Radiation oncology</div>
     <h1>How many fractions? Choosing a radiotherapy schedule with the linear-quadratic model</h1>
-    <div class="byline"><span>Jad Almajnouni</span><span>Independent project, 2026</span><span><a href="https://github.com/jadmycrazy/radiotherapy-fractionation">Code on GitHub</a></span><span>Python · LQ model</span></div>
+    </div>
+    <div class="head-text">
+    <div class="byline"><span>Jad Almajnouni</span><span>Independent project, 2026</span><span><a href="https://github.com/jadalmajnouni/radiotherapy-fractionation">Code on GitHub</a></span><span>Python · LQ model</span></div>
     <p class="dek">Radiation is split into daily fractions so healthy tissue can repair between doses. I wrote an optimizer that, for a fixed limit on late damage to healthy tissue, finds the number of fractions that delivers the most effective dose to the tumor. It recovers the direction of three recent shifts in clinical practice.</p>
     </div>
     <div class="head-scene"><div class="scene-box" id="headScene" data-aria="Animated illustration of the model"></div><div class="cap">Prostate schedules from the optimizer. Both reach the same healthy-tissue limit; six large fractions give the tumor more effective dose than thirty-five small ones.</div></div>
@@ -99,7 +101,7 @@ subject to  healthy BED ≤ 116.7 Gy₃   (35 × 2 Gy with s = 1)
     </ul>
 
     <h2>Code</h2>
-    <p>Repository: <a href="https://github.com/jadmycrazy/radiotherapy-fractionation">github.com/jadmycrazy/radiotherapy-fractionation</a>. The optimizer is in <code>lq.py</code>; the site runs and phase map are in <code>run_optimizer.py</code>. Figure 1 recomputes the same closed-form solution in your browser.</p>
+    <p>Repository: <a href="https://github.com/jadalmajnouni/radiotherapy-fractionation">github.com/jadalmajnouni/radiotherapy-fractionation</a>. The optimizer is in <code>lq.py</code>; the site runs and phase map are in <code>run_optimizer.py</code>. Figure 1 recomputes the same closed-form solution in your browser.</p>
 
     <h2>References</h2>
     <ol class="refs">

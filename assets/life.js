@@ -10,8 +10,8 @@
   const HOME = MODE === "home";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const fine = matchMedia("(pointer: fine)").matches;
-  const stat = document.getElementById("lifeStat");
-  const statText = stat && stat.querySelector(".txt");
+  const statText = document.getElementById("lifeStat");
+  const btn = document.getElementById("lifeBtn");
 
   // ---------- patterns (row strings, "#" = alive) ----------
   const P = {
@@ -40,6 +40,9 @@
   let sy = scrollY, target = scrollY;
   const mouse = { x: -1e4, y: -1e4, on: false, last: 0 };
   const pings = [];
+  // Cells that pass behind text are drawn much fainter, so the board never competes with reading.
+  const quietEls = [...document.querySelectorAll(".hero, .lost, .sec-head, .plate .text, .xp, .article-body, .foot")];
+  const QUIET = 0.25, QPAD = 12;
   let colInk = "17,24,22", colNew = "15,107,87", inkMax = 0.12, newMax = 0.55;
   let rnd = mulberry(20261106);
 
@@ -134,7 +137,10 @@
     ctx.clearRect(0, 0, W, H);
     const fieldA = HOME ? 1 - 0.55 * Math.min(sy / (H * 1.2), 1) : 1;
     const o = off(), total = rows * CELL, s = CELL - 2;
-    const buckets = 6, ink = Array.from({ length: buckets }, () => []), nw = Array.from({ length: buckets }, () => []);
+    const buckets = 6, mk = () => Array.from({ length: buckets }, () => []);
+    const ink = mk(), nw = mk(), inkQ = mk(), nwQ = mk();
+    const quiet = [];
+    quietEls.forEach((q) => { const b = q.getBoundingClientRect(); if (b.bottom > -QPAD && b.top < H + QPAD && b.width) quiet.push(b.left - QPAD - CELL, b.right + QPAD, b.top - QPAD - CELL, b.bottom + QPAD); });
     const r0 = Math.floor(o / CELL), vr = Math.ceil(H / CELL) + 1;
     for (let k = 0; k < vr; k++) {
       const r = (r0 + k) % rows, y = r * CELL - o + (r < r0 ? total : 0);
@@ -143,7 +149,11 @@
         const i = r * cols + c, v = vis[i];
         if (v < 0.03) continue;
         const b = Math.min(buckets - 1, Math.floor(v * buckets));
-        (A[i] && age[i] < 2 ? nw : ink)[b].push(c * CELL + 1, y + 1);
+        const x = c * CELL;
+        let q = false;
+        for (let j = 0; j < quiet.length; j += 4) if (x > quiet[j] && x < quiet[j + 1] && y > quiet[j + 2] && y < quiet[j + 3]) { q = true; break; }
+        const fresh = A[i] && age[i] < 2;
+        (q ? (fresh ? nwQ : inkQ) : fresh ? nw : ink)[b].push(x + 1, y + 1);
       }
     }
     const paint = (list, rgb, max) => list.forEach((pts, b) => {
@@ -152,6 +162,7 @@
       ctx.beginPath(); for (let j = 0; j < pts.length; j += 2) ctx.rect(pts[j], pts[j + 1], s, s); ctx.fill();
     });
     paint(ink, colInk, inkMax); paint(nw, colNew, newMax);
+    paint(inkQ, colInk, inkMax * QUIET); paint(nwQ, colNew, newMax * QUIET);
     // cursor reveals the board
     if (mouse.on && fine) {
       const R = 150, g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, R);
@@ -185,7 +196,7 @@
       for (let i = 0; i < A.length; i++) { const t = A[i]; vis[i] += (t - vis[i]) * (t > vis[i] ? kIn : kOut); }
     }
     draw(now);
-    if (statText && now - lastStat > 250) { lastStat = now; statText.textContent = `B3/S23 · gen ${gen.toLocaleString()} · ${population().toLocaleString()} alive`; }
+    if (statText && now - lastStat > 250) { lastStat = now; statText.textContent = `(B3/S23 · gen ${gen.toLocaleString()} · ${population().toLocaleString()} alive)`; }
     if (!document.hidden && (running || mouse.on || Math.abs(target - sy) > 0.5) && !reduce.matches) loop();
   }
   const loop = () => { if (!raf) raf = requestAnimationFrame(frame); };
@@ -219,11 +230,15 @@
     stamp("rpent", c - 1, r - 1, Math.floor(rnd() * 4));
     pings.push({ c, r, t0: performance.now() }); loop();
   });
-  if (stat) {
-    const btn = stat.querySelector("button");
-    const sync = () => { btn.textContent = reduce.matches ? "Paused" : running ? "Pause" : "Play"; btn.setAttribute("aria-pressed", String(!running)); };
+  if (btn) {
+    const sync = () => {
+      btn.textContent = reduce.matches ? "Paused" : running ? "Pause" : "Play";
+      btn.setAttribute("aria-pressed", String(!running));
+      const what = reduce.matches ? "Paused because your system asks for reduced motion" : (running ? "Pause" : "Play") + " the background animation";
+      btn.setAttribute("aria-label", what); btn.title = what;
+    };
     btn.addEventListener("click", () => { if (reduce.matches) return; running = !running; sync(); loop(); });
-    if (reduce.matches) { btn.disabled = true; btn.title = "Paused because your system asks for reduced motion"; }
+    if (reduce.matches) btn.disabled = true;
     sync();
   }
 })();

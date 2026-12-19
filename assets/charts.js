@@ -82,6 +82,9 @@
     });
     lab.sort((a, b) => a.y - b.y);
     for (let i = 1; i < lab.length; i++) if (lab[i].y - lab[i - 1].y < 14) lab[i].y = lab[i - 1].y + 14;
+    // keep the stack above the axis so it never runs into the tick labels
+    if (lab.length) lab[lab.length - 1].y = Math.min(lab[lab.length - 1].y, H - m.b - 6);
+    for (let i = lab.length - 2; i >= 0; i--) if (lab[i + 1].y - lab[i].y < 14) lab[i].y = lab[i + 1].y - 14;
     lab.forEach((l) => txt(svg, l.x + 8, l.y + 4, l.s.name, { class: "direct fade" }));
     if (opts.noHover) return { svg, sx, sy };
     // hover

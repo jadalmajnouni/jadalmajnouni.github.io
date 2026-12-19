@@ -5,9 +5,9 @@
 <meta property="og:site_name" content="Jad Almajnouni">
 <meta property="og:title" content="Dosing antibiotics with the immune system in the loop">
 <meta property="og:description" content="A PK/PD model with resistant mutants and an innate immune response. Across 500 dosing regimens, a working immune system cut the drug needed 12-fold, and low doses bred resistance.">
-<link rel="canonical" href="https://jadmycrazy.github.io/antibiotic.html">
-<meta property="og:url" content="https://jadmycrazy.github.io/antibiotic.html">
-<meta property="og:image" content="https://jadmycrazy.github.io/assets/og/antibiotic-2x.png">
+<link rel="canonical" href="https://jadalmajnouni.github.io/antibiotic.html">
+<meta property="og:url" content="https://jadalmajnouni.github.io/antibiotic.html">
+<meta property="og:image" content="https://jadalmajnouni.github.io/assets/og/antibiotic-2x.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1254">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,10 +15,12 @@
 {{BAR}}
 <main id="main" class="wrap article-body" data-life="article">
   <header class="article-head intro has-scene">
-    <div class="head-text">
+    <div class="head-title">
     <div class="eyebrow">Project 02 · Simulation · Infectious disease</div>
     <h1>Dosing antibiotics with the immune system in the loop</h1>
-    <div class="byline"><span>Jad Almajnouni</span><span>Independent project, 2026</span><span><a href="https://github.com/jadmycrazy/antibiotic-immune-dosing">Code on GitHub</a></span><span>Python · ODE modeling</span></div>
+    </div>
+    <div class="head-text">
+    <div class="byline"><span>Jad Almajnouni</span><span>Independent project, 2026</span><span><a href="https://github.com/jadalmajnouni/antibiotic-immune-dosing">Code on GitHub</a></span><span>Python · ODE modeling</span></div>
     <p class="dek">Most dosing models treat the drug as the only thing killing bacteria. I added a simple innate immune response and a resistant subpopulation, then searched 500 dosing regimens for the least drug that clears the infection without letting resistance take hold.</p>
     </div>
     <div class="head-scene"><div class="scene-box" id="headScene" data-aria="Animated illustration of the model"></div><div class="cap">A week of treatment replayed from the model. The curve is drug concentration; below, sensitive (blue) and resistant (orange) bacteria, with immune cells that engage once the population is small.</div></div>
@@ -99,7 +101,7 @@ C(t)  = Σ_doses (dose/V)·exp(−k_e (t − t_i))     half-life 2 h, V = 20 L</
     </ul>
 
     <h2>Code</h2>
-    <p>Repository: <a href="https://github.com/jadmycrazy/antibiotic-immune-dosing">github.com/jadmycrazy/antibiotic-immune-dosing</a>. The model and integrator are in <code>model.py</code>; the regimen search and immune sweep are in <code>run_search.py</code>. The browser simulator in Figure 1 is a line-by-line port of the same integrator.</p>
+    <p>Repository: <a href="https://github.com/jadalmajnouni/antibiotic-immune-dosing">github.com/jadalmajnouni/antibiotic-immune-dosing</a>. The model and integrator are in <code>model.py</code>; the regimen search and immune sweep are in <code>run_search.py</code>. The browser simulator in Figure 1 is a line-by-line port of the same integrator.</p>
 
     <h2>References</h2>
     <ol class="refs">

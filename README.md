@@ -1,4 +1,4 @@
-# jadmycrazy.github.io
+# jadalmajnouni.github.io
 
 Source for my personal site: three project write-ups with interactive figures, built from plain HTML, CSS and a small SVG chart library.
 
@@ -6,6 +6,6 @@ Source for my personal site: three project write-ups with interactive figures, b
 - `assets/` stylesheet, chart helpers, Game of Life background, page motion
 - `data/` figure data exported by the project repos
 
-Build with `python build.py`. It writes the pages to the repo root, where GitHub Pages serves them at https://jadmycrazy.github.io. Fonts are served from `assets/fonts` under the SIL Open Font License.
+Build with `python build.py`. It writes the pages to the repo root, where GitHub Pages serves them at https://jadalmajnouni.github.io. Fonts are served from `assets/fonts` under the SIL Open Font License.
 
-Projects: [stochastic-viral-dynamics](https://github.com/jadmycrazy/stochastic-viral-dynamics) · [antibiotic-immune-dosing](https://github.com/jadmycrazy/antibiotic-immune-dosing) · [radiotherapy-fractionation](https://github.com/jadmycrazy/radiotherapy-fractionation)
+Projects: [stochastic-viral-dynamics](https://github.com/jadalmajnouni/stochastic-viral-dynamics) · [antibiotic-immune-dosing](https://github.com/jadalmajnouni/antibiotic-immune-dosing) · [radiotherapy-fractionation](https://github.com/jadalmajnouni/radiotherapy-fractionation)
