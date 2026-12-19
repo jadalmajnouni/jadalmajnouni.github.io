@@ -3,7 +3,8 @@
 <title>Brain Scan Measurement · Jad Almajnouni</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preload" href="assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
 <meta name="author" content="Jad Almajnouni">
@@ -73,6 +74,7 @@
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="life" aria-hidden="true"></canvas>
 <header class="wrap top">
   <a class="name" href="index.html">Jad Almajnouni</a>
   <nav aria-label="Site"><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="https://github.com/jadalmajnouni">GitHub</a><a href="https://www.linkedin.com/in/jad-almajnouni">LinkedIn</a></nav>
@@ -221,7 +223,9 @@ assert determine_orientation(img) == {
 
   <nav class="next"><a href="index.html">All projects</a><a href="virus.html">Next: early HIV infection</a></nav>
 </main>
-<footer class="wrap foot"><span>Jad Almajnouni, <a href="mailto:jad.almajnouni@duke.edu">jad.almajnouni@duke.edu</a></span><span>Last updated December 2026</span></footer>
+<footer class="wrap foot"><span>Jad Almajnouni, <a href="mailto:jad.almajnouni@duke.edu">jad.almajnouni@duke.edu</a></span><span class="life-note">Background: Conway's Game of Life. <button type="button" id="lifeBtn">Pause</button></span><span>Last updated December 2026</span></footer>
+<script src="assets/life.js"></script>
+<script src="assets/site.js"></script>
 
 <script src="assets/charts.js"></script>
 <script>
@@ -282,7 +286,7 @@ assert determine_orientation(img) == {
   seg(document.getElementById("stepSeg"), STEPS.map((t, i) => (i + 1) + " " + t), "step");
 
   function label(text, x, y, u, align) {
-    ctx.font = "600 " + 12 * u + "px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif";
+    ctx.font = "600 " + 12 * u + "px 'Source Sans 3', 'Segoe UI', Arial, sans-serif";
     const w = ctx.measureText(text).width, padX = 6 * u, hgt = 20 * u;
     let x0 = align === "center" ? x - w / 2 - padX : align === "right" ? x - w - 2 * padX : x;
     x0 = Math.max(4 * u, Math.min(canvas.width - w - 2 * padX - 4 * u, x0));

@@ -3,7 +3,8 @@
 <title>Jad Almajnouni</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preload" href="assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
 <meta name="author" content="Jad Almajnouni">
@@ -24,16 +25,18 @@
 <style>
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .hello { padding-top: 56px; }
-  .hello .lead { font-size: clamp(1.3rem, 3.6vw, 1.55rem); line-height: 1.35; font-weight: 500; letter-spacing: -0.005em; margin-bottom: 0.8em; }
+  .hello .lead { font-family: var(--font-head); font-size: clamp(1.45rem, 4.4vw, 1.8rem); line-height: 1.28; font-weight: 500; letter-spacing: -0.008em; margin-bottom: 0.75em; text-wrap: balance; }
   @media (max-width: 600px) { .hello { padding-top: 36px; } }
   section > h2 { margin-top: 2.6em; }
   .proj { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px 26px; margin-top: 30px; align-items: start; }
-  .proj img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 3px; }
-  .proj img.plot { border: 1px solid var(--rule); }
-  .proj h3 { margin: -0.2em 0 0.35em; font-size: 1.1rem; }
+  .proj > a { display: block; overflow: hidden; border-radius: 3px; background: #fff; }
+  .proj > a:has(.plot) { border: 1px solid var(--rule); }
+  .proj img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; transition: transform 500ms var(--ease); }
+  .proj:hover img { transform: scale(1.04); }
+  .proj h3 { font-family: var(--font-head); margin: -0.15em 0 0.35em; font-size: 1.2rem; }
   .proj p { margin-bottom: 0.5em; }
   .proj .meta { font-size: 0.9rem; color: var(--ink-3); margin: 0; }
-  @media (max-width: 560px) { .proj { grid-template-columns: 1fr; } .proj img { max-width: 240px; } .proj h3 { margin-top: 0.3em; } }
+  @media (max-width: 560px) { .proj { grid-template-columns: 1fr; } .proj > a { max-width: 240px; } .proj h3 { margin-top: 0.3em; } }
   .cv { margin: 0; }
   .cv > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 2px 26px; margin-top: 18px; }
   .cv dt { color: var(--ink-3); font-size: 0.92rem; padding-top: 0.1em; font-variant-numeric: tabular-nums; }
@@ -44,6 +47,7 @@
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="life" aria-hidden="true"></canvas>
 <header class="wrap top">
   <a class="name" href="index.html">Jad Almajnouni</a>
   <nav aria-label="Site"><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="https://github.com/jadalmajnouni">GitHub</a><a href="https://www.linkedin.com/in/jad-almajnouni">LinkedIn</a></nav>
@@ -108,6 +112,8 @@
     <p>CAD and 3D printing, structured testing. Python (NumPy, OpenCV, Pillow, SciPy, pytest), R, and JavaScript for interactive figures. Image analysis, stochastic simulation (Gillespie, Euler–Maruyama SDEs) and systems serology data analysis.</p>
   </section>
 </main>
-<footer class="wrap foot"><span>Jad Almajnouni, <a href="mailto:jad.almajnouni@duke.edu">jad.almajnouni@duke.edu</a></span><span>Last updated December 2026</span></footer>
+<footer class="wrap foot"><span>Jad Almajnouni, <a href="mailto:jad.almajnouni@duke.edu">jad.almajnouni@duke.edu</a></span><span class="life-note">Background: Conway's Game of Life. <button type="button" id="lifeBtn">Pause</button></span><span>Last updated December 2026</span></footer>
+<script src="assets/life.js"></script>
+<script src="assets/site.js"></script>
 
 </body></html>
