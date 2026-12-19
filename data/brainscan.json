@@ -1,0 +1,233 @@
+{
+ "source": "Produced by running the team's Python modules on the three sample scans",
+ "scans": [
+  {
+   "id": 1,
+   "name": "Scan 1",
+   "file": "scan-1.png",
+   "size": [
+    512,
+    512
+   ],
+   "plane": "Coronal",
+   "skullMm": 145,
+   "skullAxis": "width",
+   "orientation": {
+    "Right": "up",
+    "Superior": "left"
+   },
+   "horizontal": "Superior",
+   "vertical": "Right",
+   "lines": {
+    "Right": {
+     "first": [
+      50,
+      20
+     ],
+     "last": [
+      50,
+      50
+     ],
+     "n": 31
+    },
+    "Superior": {
+     "first": [
+      20,
+      50
+     ],
+     "last": [
+      49,
+      50
+     ],
+     "n": 30
+    }
+   },
+   "tumor": true,
+   "bluePct": 2.73,
+   "xPx": 98,
+   "yPx": 93,
+   "xEnd": [
+    [
+     169,
+     268
+    ],
+    [
+     266,
+     268
+    ]
+   ],
+   "yEnd": [
+    [
+     216,
+     223
+    ],
+    [
+     216,
+     315
+    ]
+   ],
+   "spanPx": 336,
+   "spanEnds": [
+    [
+     326,
+     74
+    ],
+    [
+     326,
+     410
+    ]
+   ],
+   "mmPerPx": 0.431548,
+   "xMm": 42.3,
+   "yMm": 40.1,
+   "xLabel": "Superior-inferior extent (height)",
+   "yLabel": "Left-right extent (width)"
+  },
+  {
+   "id": 2,
+   "name": "Scan 2",
+   "file": "scan-2.png",
+   "size": [
+    256,
+    256
+   ],
+   "plane": "Transverse",
+   "skullMm": 151,
+   "skullAxis": "width",
+   "orientation": {
+    "Right": "right",
+    "Posterior": "down"
+   },
+   "horizontal": "Right",
+   "vertical": "Posterior",
+   "lines": {
+    "Right": {
+     "first": [
+      11,
+      10
+     ],
+     "last": [
+      40,
+      10
+     ],
+     "n": 30
+    },
+    "Posterior": {
+     "first": [
+      10,
+      10
+     ],
+     "last": [
+      10,
+      40
+     ],
+     "n": 31
+    }
+   },
+   "tumor": false,
+   "bluePct": 0.0,
+   "xPx": 0,
+   "yPx": 0,
+   "xEnd": null,
+   "yEnd": null,
+   "spanPx": 194,
+   "spanEnds": [
+    [
+     26,
+     140
+    ],
+    [
+     220,
+     140
+    ]
+   ],
+   "mmPerPx": 0.778351,
+   "xMm": null,
+   "yMm": null,
+   "xLabel": "Left-right extent (width)",
+   "yLabel": "Anterior-posterior extent (depth)"
+  },
+  {
+   "id": 3,
+   "name": "Scan 3",
+   "file": "scan-3.png",
+   "size": [
+    512,
+    512
+   ],
+   "plane": "Sagittal",
+   "skullMm": 172,
+   "skullAxis": "depth",
+   "orientation": {
+    "Posterior": "down",
+    "Superior": "right"
+   },
+   "horizontal": "Superior",
+   "vertical": "Posterior",
+   "lines": {
+    "Posterior": {
+     "first": [
+      450,
+      50
+     ],
+     "last": [
+      450,
+      80
+     ],
+     "n": 31
+    },
+    "Superior": {
+     "first": [
+      451,
+      50
+     ],
+     "last": [
+      480,
+      50
+     ],
+     "n": 30
+    }
+   },
+   "tumor": true,
+   "bluePct": 1.04,
+   "xPx": 60,
+   "yPx": 60,
+   "xEnd": [
+    [
+     404,
+     227
+    ],
+    [
+     463,
+     227
+    ]
+   ],
+   "yEnd": [
+    [
+     434,
+     199
+    ],
+    [
+     434,
+     258
+    ]
+   ],
+   "spanPx": 373,
+   "spanEnds": [
+    [
+     451,
+     50
+    ],
+    [
+     451,
+     423
+    ]
+   ],
+   "mmPerPx": 0.461126,
+   "xMm": 27.7,
+   "yMm": 27.7,
+   "xLabel": "Superior-inferior extent (height)",
+   "yLabel": "Anterior-posterior extent (depth)"
+  }
+ ]
+}

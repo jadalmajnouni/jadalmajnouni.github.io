@@ -120,10 +120,20 @@
       </div>
     </a>
 
+    <a class="plate" href="brainscan.html">
+      <div class="thumb photo"><img src="assets/projects/brainscan/result-scan-1.jpg" alt="A coronal MRI slice with a blue-tinted tumor. Two yellow lines across the tumor are labeled 40.1 mm and 42.3 mm." width="900" height="900" loading="lazy"><div class="t">The program's result for one sample scan: the tumor's width and height in millimeters.</div></div>
+      <div class="text">
+        <div class="eyebrow">02 · Image analysis</div>
+        <h3>Measuring a brain tumor from one MRI slice</h3>
+        <p>A Python program that works out which way an MRI slice is facing from two colored marker lines, finds the marked tumor, and uses the skull as a ruler to report the tumor's size in millimeters along the right anatomical axes. I wrote the orientation module. The write-up lets you step through the program on three sample scans.</p>
+        <div class="meta"><span><b>Methods</b> Python, NumPy, pixel thresholding, pytest</span><span class="go">Read the write-up <span class="arr" aria-hidden="true">→</span></span></div>
+      </div>
+    </a>
+
     <a class="plate" href="virus.html">
       <div class="thumb"><div class="scene-box" id="t1" data-aria="Animated illustration of the model"></div><div class="t">Virions reach target cells one at a time. Most are cleared; occasionally a lineage takes hold.</div></div>
       <div class="text">
-        <div class="eyebrow">02 · Simulation</div>
+        <div class="eyebrow">03 · Simulation</div>
         <h3>Why most HIV exposures never become infections</h3>
         <p>Simulates the first days of HIV infection with exact Gillespie simulation and stochastic differential equations. Even with R₀ = 8, a single virion starts an infection only 14.6% of the time, and an antibody that blocks 85% of infection events cuts that risk 18-fold. Infections that do take hold reach detectable levels earlier than the deterministic model predicts.</p>
         <div class="meta"><span><b>Methods</b> Gillespie SSA, chemical Langevin SDE (Euler–Maruyama), branching processes</span><span class="go">Read the write-up <span class="arr" aria-hidden="true">→</span></span></div>

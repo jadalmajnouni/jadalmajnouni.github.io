@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en"><head>
+<title>Brain Scan Measurement · Jad Almajnouni</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f3f5f4">
+<meta name="author" content="Jad Almajnouni">
+<link rel="stylesheet" href="assets/site.css">
+
+<meta name="description" content="A Python program that reads the orientation of an MRI slice, finds a marked tumor, uses the skull as a ruler and reports the tumor's size in millimeters along the right anatomical axes. Team project for EGR 105 at Duke.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jad Almajnouni">
+<meta property="og:title" content="Measuring a brain tumor from one MRI slice">
+<meta property="og:description" content="A Python program that works out which way an MRI slice is facing and how big a pixel is, then reports a tumor's size in millimeters along the right anatomical axes.">
+<link rel="canonical" href="https://jadalmajnouni.github.io/brainscan.html">
+<meta property="og:url" content="https://jadalmajnouni.github.io/brainscan.html">
+<meta property="og:image" content="https://jadalmajnouni.github.io/assets/og/brainscan-2x.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  .scan-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 14px; }
+  .scan-controls .lab { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-right: 8px; }
+  .scan-controls .grp { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 0; }
+  .scan-controls .seg { flex-wrap: wrap; }
+  .scan-controls .seg button { white-space: nowrap; }
+  .scan-fig { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px 32px; align-items: start; }
+  .scan-stage { position: relative; background: #000; border-radius: 8px; overflow: hidden; aspect-ratio: 1 / 1; }
+  .scan-stage canvas { display: block; width: 100%; height: 100%; }
+  .scan-panel { font-family: var(--font-display); min-width: 0; }
+  .scan-panel .n { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  .scan-panel h3 { font-size: 1.15rem; margin: 4px 0 8px; line-height: 1.25; }
+  .scan-panel p { font-size: 0.92rem; line-height: 1.5; color: var(--ink-2); margin: 0 0 14px; }
+  .scan-panel dl { margin: 0; border-top: 2px solid var(--ink); font-size: 0.88rem; }
+  .scan-panel dl div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .scan-panel dt { color: var(--ink-2); }
+  .scan-panel dd { margin: 0; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+  .scan-panel dt i, .scan-panel dd i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 7px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25); }
+  .scan-nav { display: flex; gap: 8px; margin-top: 16px; }
+  .scan-nav button { font: inherit; font-family: var(--font-display); font-size: 0.86rem; height: 36px; padding-inline: 14px; border-radius: 8px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; }
+  .scan-nav button:hover:not(:disabled) { border-color: var(--ink-3); }
+  .scan-nav button:disabled { color: var(--ink-3); cursor: default; opacity: 0.6; }
+  .scan-nav button.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  @media (max-width: 760px) { .scan-fig { grid-template-columns: 1fr; } }
+
+  table.planes td, table.planes th { vertical-align: middle; }
+  table.planes svg { display: block; }
+  table.planes td:first-child { width: 64px; }
+  table.planes b { font-weight: 650; color: var(--ink); }
+  table.results td:first-child { font-weight: 650; color: var(--ink); white-space: nowrap; }
+  table.results .no { color: var(--ink-3); }
+  @media (max-width: 640px) {
+    table.results, table.results tbody { display: block; width: 100%; min-width: 0; }
+    table.results thead { display: none; }
+    table.results tr { display: block; padding: 10px 0; border-top: 1px solid var(--rule); }
+    table.results tr:first-child { border-top: 2px solid var(--ink); }
+    table.results td, table.results td.r { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; border: 0; text-align: right; white-space: normal; }
+    table.results td::before { content: attr(data-label); color: var(--ink-2); font-weight: 400; text-align: left; flex: none; }
+    table.results td:first-child { font-size: 0.95rem; padding-bottom: 5px; }
+    table.results td:first-child::before { content: "Scan " attr(data-n); color: var(--ink); font-weight: 650; }
+    table.results td:first-child span { display: none; }
+  }
+
+  .test-fig { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 28px; align-items: center; }
+  .px-grid { display: grid; grid-template-columns: repeat(5, 30px); grid-auto-rows: 30px; gap: 2px; padding: 8px; background: #0c0f0e; border-radius: 8px; }
+  .px-grid i { background: #1d2422; border-radius: 2px; }
+  .px-grid i.r { background: #ff0000; } .px-grid i.y { background: #ffff00; }
+  .test-fig pre { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.6; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .test-fig pre .c { color: var(--ink-3); }
+  @media (max-width: 560px) { .test-fig { grid-template-columns: 1fr; } .px-grid { justify-self: start; } }
+
+  .report-fig .pages { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  .report-fig .pages img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
+  .files { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; font-family: var(--font-display); font-size: 0.92rem; }
+  .files a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding-inline: 15px; border-radius: 9px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); text-decoration: none; transition: border-color 150ms; }
+  .files a:hover { border-color: var(--ink-3); }
+  .team { font-family: var(--font-display); font-size: 0.92rem; color: var(--ink-2); }
+</style>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="life" aria-hidden="true"></canvas>
+<header class="bar"><div class="wrap">
+  <a class="mark" href="index.html" aria-label="Jad Almajnouni, home"><svg class="glider" width="22" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect x="6" y="0" width="5" height="5" rx="1"/><rect x="12" y="6" width="5" height="5" rx="1"/><rect x="0" y="12" width="5" height="5" rx="1"/><rect x="6" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg>Jad Almajnouni</a>
+  <div class="bar-right"><nav class="nav" aria-label="Site"><a href="index.html#projects" data-sec="projects">Projects</a><a href="index.html#background" data-sec="background">Experience</a><a class="nav-ext" href="https://github.com/jadalmajnouni">GitHub</a><span class="nav-ind" id="navInd"></span></nav>
+  <button class="life-btn" id="lifeBtn" type="button" aria-pressed="false" aria-label="Pause the background animation" title="Pause the background animation">Pause</button></div>
+</div><div class="read-prog" id="readProg"></div></header>
+<noscript><p class="wrap noscript">The figures on this site are drawn with JavaScript. The text reads fine without it.</p></noscript>
+
+<main id="main" class="wrap article-body" data-life="article">
+  <header class="article-head intro">
+    <div class="head-title">
+    <div class="eyebrow">Computing for engineers · EGR 105 · Duke University, Fall 2026</div>
+    <h1>Measuring a brain tumor from one MRI slice</h1>
+    </div>
+    <div class="head-text">
+    <div class="byline"><span>Team of three</span><span>My part: orientation detection</span><span>Python, NumPy, Pillow, pytest</span></div>
+    <p class="dek">An MRI slice is a grid of pixels. Nothing in it says which way the patient is facing or how many millimeters a pixel covers. Our program works out both from the image itself, then reports the size of a marked tumor along the correct anatomical axes.</p>
+    </div>
+  </header>
+
+  <section class="findings" aria-label="Key results">
+    <div class="finding"><div class="big">3 planes</div><div class="what">coronal, transverse and sagittal slices told apart from two colored marker lines, at any rotation</div></div>
+    <div class="finding"><div class="big">42.3 × 40.1 mm</div><div class="what">height and width of the tumor in the first sample scan, measured with the skull as the ruler</div></div>
+    <div class="finding"><div class="big">17 tests</div><div class="what">on small hand-made images, covering each module and the command-line program</div></div>
+  </section>
+
+  <figure class="fig" id="fig-scan">
+    <div class="fig-head"><div class="fig-title">Figure 1. What the program does to a scan, step by step</div><div class="fig-note mono" style="font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3)">Runs in your browser</div></div>
+    <div class="scan-controls">
+      <div class="grp"><span class="lab">Scan</span><div class="seg" id="scanSeg" role="group" aria-label="Choose a sample scan"></div></div>
+      <div class="grp"><span class="lab">Step</span><div class="seg" id="stepSeg" role="group" aria-label="Choose a step"></div></div>
+    </div>
+    <div class="scan-fig">
+      <div class="scan-stage"><canvas id="scanCanvas" role="img" aria-label="MRI slice with the program's findings drawn over it"></canvas></div>
+      <div class="scan-panel" id="scanPanel" aria-live="polite"></div>
+    </div>
+    <figcaption>The overlays are computed live from the pixels with the same rules as our Python modules. The numbers in the side panel come from running the Python program itself on each scan. The sample scans were provided by the course, with the tumor already tinted blue.</figcaption>
+  </figure>
+
+  <article class="prose">
+    <h2>The problem</h2>
+    <p>A radiologist looking at a slice already knows how it was taken. A program does not. To say "the tumor is 42 mm tall" it has to answer three questions that the pixels do not answer directly:</p>
+    <ul>
+      <li><b>Which way is the patient facing?</b> The same slice can arrive rotated or flipped, and "tall" only means something once you know where the top of the head is.</li>
+      <li><b>Where is the tumor?</b> In the course data it is tinted blue, on top of a gray image.</li>
+      <li><b>How big is a pixel?</b> The file has no scale. The only real-world number we are given is one measurement of the patient's skull.</li>
+    </ul>
+    <p>We split those three questions between the three of us, one module each, and then joined the modules into a single program.</p>
+
+    <h2>Reading the orientation</h2>
+    <p>This was my module. Every scan carries two short colored lines that meet at a corner. Red points to the patient's right, yellow points superior (toward the top of the head) and green points posterior (toward the back). A slice only contains two of the three directions, so which two colors appear tells you the plane of the slice.</p>
+  </article>
+
+  <figure class="fig">
+    <div class="fig-head"><div class="fig-title">Table 1. What two marker lines tell the program</div></div>
+    <div class="scroll"><table class="data planes">
+      <thead><tr><th></th><th>Lines found</th><th>Plane</th><th>What can be measured</th><th>What cannot</th></tr></thead>
+      <tbody>
+        <tr><td><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="6" fill="#0c0f0e"/><path d="M12 32H34" stroke="#ff0000" stroke-width="3"/><path d="M12 32V10" stroke="#ffff00" stroke-width="3"/></svg></td><td>Red and yellow</td><td><b>Coronal</b>, seen from the front</td><td>Width and height</td><td>Depth</td></tr>
+        <tr><td><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="6" fill="#0c0f0e"/><path d="M12 12H34" stroke="#ff0000" stroke-width="3"/><path d="M12 12V34" stroke="#00ff00" stroke-width="3"/></svg></td><td>Red and green</td><td><b>Transverse</b>, seen from above</td><td>Width and depth</td><td>Height</td></tr>
+        <tr><td><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="6" fill="#0c0f0e"/><path d="M12 32H34" stroke="#00ff00" stroke-width="3"/><path d="M12 32V10" stroke="#ffff00" stroke-width="3"/></svg></td><td>Green and yellow</td><td><b>Sagittal</b>, seen from the side</td><td>Depth and height</td><td>Width</td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>The lines can point in any of four directions, so the same plane can show up in eight different rotations and flips.</figcaption>
+  </figure>
+
+  <article class="prose">
+    <p>The module works in four steps:</p>
+    <ol>
+      <li><b>Collect the marker pixels.</b> It scans every pixel and keeps the positions of those that are exactly pure red, pure yellow or pure green. Nothing in a gray MRI has those values, so an exact match is enough.</li>
+      <li><b>Find where the lines meet.</b> One line runs along a row and the other along a column. Their shared corner is the row of the first and the column of the second.</li>
+      <li><b>Find which way each line points.</b> For each line, the end farther from the corner is the tip. Comparing the tip with the corner gives up, down, left or right.</li>
+      <li><b>Name the image axes.</b> The line that points left or right names the horizontal axis of the image, and the other names the vertical axis. A tumor's horizontal size on a slice where yellow points left is therefore its height, not its width.</li>
+    </ol>
+    <p>The last step is what the rest of the program depends on. The skull module uses it to decide whether to measure the skull across or down the image, and the final report uses it to label each number as width, height or depth.</p>
+
+    <h2>Finding the tumor</h2>
+    <p>Mack Bybee wrote this module. A pixel counts as blue-tinted when its blue value is at least 60 and at least 6 above the average of its red and green values. Gray tissue has three nearly equal values, so it fails the second test however bright it is. If no pixel passes, the program reports that there is no tumor. Otherwise it counts the blue pixels in every row and every column, and takes the largest row count and the largest column count as the tumor's two sizes in pixels.</p>
+
+    <h2>Using the skull as a ruler</h2>
+    <p>Clara Carpenter wrote this module. Bone and scalp fat are the brightest things in these scans, so the module keeps pixels whose red, green and blue values add up to 500 or more out of 765. Along the axis that the orientation module says matches the given skull measurement, it finds the row or column where the bright pixels are farthest apart. Dividing the known skull size in millimeters by that span in pixels gives the scale.</p>
+    <p>On the first scan the skull is 145 mm wide and spans 336 pixels, so each pixel is 0.432 mm. The tumor's 98 by 93 pixels become 42.3 by 40.1 mm.</p>
+  </article>
+
+  <figure class="fig">
+    <div class="fig-head"><div class="fig-title">Table 2. Results on the three sample scans</div></div>
+    <div class="scroll"><table class="data results" id="resultsTable">
+      <thead><tr><th>Scan</th><th>Plane</th><th>Markers</th><th class="r">Skull given</th><th class="r">Span</th><th class="r">Scale</th><th>Tumor size</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <figcaption>Output of the Python program on each scan. Each size is labeled with the anatomical axis it lies along, which depends on how the slice is rotated.</figcaption>
+  </figure>
+
+  <article class="prose">
+    <h2>From modules to a program</h2>
+    <p>The first complete version runs from the command line: it takes an image file and a skull measurement and writes its findings to a text file. The final version replaces the command line with windows. The user picks an image in a file dialog, types the skull measurement, and chooses whether the image should be turned to a standard orientation, with superior at the top and the patient's right on the right. The program then draws the two measured sizes on the tumor and saves a PDF report.</p>
+  </article>
+
+  <figure class="fig report-fig">
+    <div class="fig-head"><div class="fig-title">Figure 2. The report the program writes for scan 1</div></div>
+    <a class="pages" href="assets/projects/brainscan/sample-report.pdf">
+      <img src="assets/projects/brainscan/report-page-1.jpg" alt="First page of the PDF report: the file name, the statement that there is a tumor, its height of 42.3 mm and width of 40.1 mm, and the input image" width="910" height="1287" loading="lazy">
+      <img src="assets/projects/brainscan/report-page-2.jpg" alt="Second page of the PDF report: the output image turned upright, with the two sizes drawn as yellow lines on the tumor, and the time the report was made" width="910" height="1287" loading="lazy">
+    </a>
+    <figcaption>The input image arrives lying on its side. The output image has been turned so that superior is up, with the measured sizes drawn across the tumor.</figcaption>
+  </figure>
+
+  <article class="prose">
+    <h2>Testing</h2>
+    <p>Real scans are a poor place to find bugs, because you cannot work out the right answer by hand. So each module is tested on tiny images that we built pixel by pixel, where the expected result is obvious. My orientation tests cover lines pointing each way and each pair of colors. The suite has 17 tests in all and they pass.</p>
+  </article>
+
+  <figure class="fig">
+    <div class="fig-head"><div class="fig-title">Figure 3. One of the orientation tests</div><div class="fig-note mono" style="font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3)">pytest</div></div>
+    <div class="test-fig">
+      <div class="px-grid" role="img" aria-label="A five by five pixel test image. A yellow line runs up from the center and a red line runs right from the center.">
+        <i></i><i></i><i class="y"></i><i></i><i></i>
+        <i></i><i></i><i class="y"></i><i></i><i></i>
+        <i></i><i></i><i class="r"></i><i class="r"></i><i class="r"></i>
+        <i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <pre><span class="c"># red on row 2, columns 2 to 4</span>
+img[2, 2:5] = [255, 0, 0]
+<span class="c"># yellow on column 2, rows 0 to 1</span>
+img[0:2, 2] = [255, 255, 0]
+
+assert determine_orientation(img) == {
+    "Right": "right", "Superior": "up"}</pre>
+    </div>
+    <figcaption>The lines meet at the center pixel. Red extends to the right of it and yellow extends above it, so the patient's right is on the right of the image and superior is up.</figcaption>
+  </figure>
+
+  <article class="prose">
+    <h2>What it does not do</h2>
+    <ul>
+      <li><b>It measures a marked tumor. It does not find one.</b> The blue tint is already in the course images. Outlining a tumor on a raw MRI is a much harder problem that this program does not attempt.</li>
+      <li><b>The markers must be exact.</b> The orientation module looks for pure red, yellow and green. A scan saved as a JPEG would blur those colors and the lines would be missed, so the program only suits lossless images.</li>
+      <li><b>The yellow marker can count as skull.</b> Pure yellow adds up to 510, which is over the skull threshold of 500. On the third scan the marker sits in line with the skull and stretches the measured span from 367 to 373 pixels, which makes that scan's sizes about 1.6% too small. Leaving marker pixels out of the skull search would fix it.</li>
+      <li><b>Sizes follow the image, not the tumor.</b> The two sizes are measured along rows and columns. A tumor lying at an angle is longer than either number.</li>
+      <li><b>The scale is only as good as the slice.</b> It assumes the slice passes through the widest part of the skull. If it does not, every size comes out too large.</li>
+    </ul>
+
+    <h2>Team</h2>
+    <p class="team">Mack Bybee wrote tumor detection, I wrote orientation detection and Clara Carpenter wrote skull detection. Joining the modules into one program was shared work. Thanks to the EGR 105 instructors and teaching assistants. The code is in a private course repository, so it is not linked here.</p>
+    <div class="files">
+      <a href="assets/projects/brainscan/sample-report.pdf">Sample report (PDF) <span aria-hidden="true">↓</span></a>
+    </div>
+  </article>
+
+  <nav class="next"><a href="index.html">All projects</a><a href="virus.html">Next: early HIV infection</a></nav>
+</main>
+<footer class="wrap foot"><span>Jad Almajnouni · <span class="mono">jad.almajnouni@duke.edu</span></span><span>Background: Conway's Game of Life <span class="life-stat mono" id="lifeStat"></span><br>Move the cursor to stir it, click empty space to seed it.</span><span><a href="https://www.linkedin.com/in/jad-almajnouni">LinkedIn</a> · <a href="https://github.com/jadalmajnouni">GitHub</a></span></footer>
+
+<script src="assets/charts.js"></script>
+<script src="assets/life.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(async function () {
+  const D = await fetch("data/brainscan.json").then((r) => r.json());
+  const scans = D.scans;
+  const STEPS = ["Scan", "Orientation", "Tumor", "Skull", "Result"];
+  const COLOR = { Right: "#ff0000", Superior: "#ffff00", Posterior: "#00ff00" };
+  const COLOR_NAME = { Right: "Red", Superior: "Yellow", Posterior: "Green" };
+  const MEANS = { Right: "patient's right", Superior: "superior", Posterior: "posterior" };
+  const AXIS = { Right: "left-right", Superior: "superior-inferior", Posterior: "anterior-posterior" };
+  const UNMEASURED = { Coronal: "Depth cannot be measured on a coronal slice.", Transverse: "Height cannot be measured on a transverse slice.", Sagittal: "Width cannot be measured on a sagittal slice." };
+  const VEC = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  const state = { scan: 0, step: 0 };
+  const canvas = document.getElementById("scanCanvas"), ctx = canvas.getContext("2d");
+  const panel = document.getElementById("scanPanel");
+  const fmt = (n) => n.toLocaleString("en-US");
+
+  /* Load each scan once and build its masks with the same rules as the Python modules. */
+  async function prepare(s) {
+    const img = new Image(); img.src = "assets/projects/brainscan/" + s.file; await img.decode();
+    const [w, h] = s.size, base = document.createElement("canvas"); base.width = w; base.height = h;
+    const bx = base.getContext("2d", { willReadFrequently: true }); bx.drawImage(img, 0, 0);
+    const px = bx.getImageData(0, 0, w, h).data;
+    const mk = () => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+    const blue = mk(), bright = mk(), bd = blue.getContext("2d").createImageData(w, h), sd = bright.getContext("2d").createImageData(w, h);
+    let nBlue = 0, nBright = 0;
+    for (let i = 0; i < px.length; i += 4) {
+      const r = px[i], g = px[i + 1], b = px[i + 2];
+      if (b >= 60 && b >= 6 + (r + g) / 2) { bd.data.set([120, 170, 255, 235], i); nBlue++; }      /* find_tumor.py */
+      if (r + g + b >= 500) { sd.data.set([255, 176, 64, 255], i); nBright++; }                     /* skull.py */
+    }
+    blue.getContext("2d").putImageData(bd, 0, 0); bright.getContext("2d").putImageData(sd, 0, 0);
+    Object.assign(s, { base, blue, bright, nBlue, nBright });
+  }
+  await Promise.all(scans.map(prepare));
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+
+  /* The turn to standard orientation, as in brain_scan.py: superior up if present, otherwise right on the right. */
+  function standard(s) {
+    const o = s.orientation, sup = o.Superior, rt = o.Right;
+    let ang = 0;                                         /* counterclockwise, degrees */
+    if (sup) ang = { down: 180, up: 0, right: 90, left: 270 }[sup];
+    else if (rt) ang = { down: 90, up: 270, right: 0, left: 180 }[rt];
+    const rot = ([x, y]) => { let v = [x, y]; for (let k = 0; k < ang / 90; k++) v = [v[1], -v[0]]; return v; };
+    const flip = rt ? rot(VEC[rt])[0] === -1 : false;
+    return { ang, flip };
+  }
+
+  function seg(host, labels, key) {
+    labels.forEach((t, i) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+      b.addEventListener("click", () => { state[key] = i; render(); });
+      host.appendChild(b);
+    });
+  }
+  seg(document.getElementById("scanSeg"), scans.map((s) => s.id + " · " + s.plane), "scan");
+  seg(document.getElementById("stepSeg"), STEPS.map((t, i) => (i + 1) + " " + t), "step");
+
+  function label(text, x, y, u, align) {
+    ctx.font = "600 " + 12 * u + "px 'JetBrains Mono', ui-monospace, monospace";
+    const w = ctx.measureText(text).width, padX = 6 * u, hgt = 20 * u;
+    let x0 = align === "center" ? x - w / 2 - padX : align === "right" ? x - w - 2 * padX : x;
+    x0 = Math.max(4 * u, Math.min(canvas.width - w - 2 * padX - 4 * u, x0));
+    const y0 = Math.max(4 * u, Math.min(canvas.height - hgt - 4 * u, y - hgt / 2));
+    ctx.fillStyle = "rgba(8, 12, 11, 0.82)"; ctx.beginPath(); ctx.roundRect(x0, y0, w + 2 * padX, hgt, 4 * u); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.fillText(text, x0 + padX, y0 + hgt / 2 + 0.5 * u);
+  }
+  function seg2(a, b, color, u, k) {            /* a measured span with end ticks; a and b in image pixels */
+    const A = [(a[0] + 0.5) * k, (a[1] + 0.5) * k], B = [(b[0] + 0.5) * k, (b[1] + 0.5) * k], horiz = a[1] === b[1], t = 6 * u;
+    ctx.lineCap = "butt";
+    for (const [col, lw] of [["rgba(0,0,0,0.7)", 4.5 * u], [color, 2 * u]]) {
+      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B);
+      for (const P of [A, B]) { if (horiz) { ctx.moveTo(P[0], P[1] - t); ctx.lineTo(P[0], P[1] + t); } else { ctx.moveTo(P[0] - t, P[1]); ctx.lineTo(P[0] + t, P[1]); } }
+      ctx.stroke();
+    }
+  }
+  function dim(a) { ctx.fillStyle = "rgba(0,0,0," + a + ")"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+
+  function draw() {
+    const s = scans[state.scan], step = state.step, [w, h] = s.size;
+    const css = canvas.parentElement.clientWidth || 480, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = canvas.height = Math.round(css * dpr);
+    const u = canvas.width / css, k = canvas.width / w;                 /* u: one CSS pixel, k: one image pixel */
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    const mask = (m) => { ctx.imageSmoothingEnabled = false; ctx.drawImage(m, 0, 0, canvas.width, canvas.height); ctx.imageSmoothingEnabled = true; };
+
+    if (step === 4) {
+      const { ang, flip } = standard(s), c = canvas.width / 2;
+      ctx.save(); ctx.translate(c, c); if (flip) ctx.scale(-1, 1); ctx.rotate(-ang * Math.PI / 180); ctx.translate(-c, -c);
+      ctx.drawImage(s.base, 0, 0, canvas.width, canvas.height);
+      const M = ctx.getTransform();
+      if (s.tumor) { seg2(s.xEnd[0], s.xEnd[1], "#ffe14d", u, k); seg2(s.yEnd[0], s.yEnd[1], "#ffe14d", u, k); }
+      ctx.restore();
+      const at = (p) => { const q = new DOMPoint((p[0] + 0.5) * k, (p[1] + 0.5) * k).matrixTransform(M); return [q.x, q.y]; };
+      if (s.tumor) {
+        for (const [ends, mm] of [[s.xEnd, s.xMm], [s.yEnd, s.yMm]]) {
+          const A = at(ends[0]), B = at(ends[1]), horiz = Math.abs(A[1] - B[1]) < 1;
+          if (horiz) label(mm.toFixed(1) + " mm", Math.max(A[0], B[0]) + 8 * u, A[1], u, "left");
+          else label(mm.toFixed(1) + " mm", A[0], Math.max(A[1], B[1]) + 18 * u, u, "center");
+        }
+      } else label("No tumor detected", canvas.width / 2, 24 * u, u, "center");
+      return;
+    }
+
+    ctx.drawImage(s.base, 0, 0, canvas.width, canvas.height);
+    if (step === 1) {
+      dim(0.55);
+      const names = Object.keys(s.lines), L = s.lines;
+      const horizName = names.find((n) => L[n].first[1] === L[n].last[1]), vertName = names.find((n) => n !== horizName);
+      const corner = [L[vertName].first[0], L[horizName].first[1]];
+      /* the real marker, ringed */
+      const mid = [0, 0]; for (const n of names) { const v = VEC[s.orientation[n]]; mid[0] += v[0] * 15; mid[1] += v[1] * 15; }
+      const mc = [(corner[0] + mid[0] + 0.5) * k, (corner[1] + mid[1] + 0.5) * k], mr = 30 * k;
+      ctx.save(); ctx.beginPath(); ctx.arc(mc[0], mc[1], mr, 0, 7); ctx.clip(); ctx.drawImage(s.base, 0, 0, canvas.width, canvas.height); ctx.restore();
+      ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 1.5 * u; ctx.beginPath(); ctx.arc(mc[0], mc[1], mr, 0, 7); ctx.stroke();
+      /* the same two directions, drawn large beside it */
+      const len = Math.min(64, css * 0.16) * u, mx = Math.min(150, css * 0.4) * u, my = Math.min(118, css * 0.3) * u;
+      const C = [Math.max(mx, Math.min(canvas.width - mx, mc[0])), Math.max(my, Math.min(canvas.height - my, mc[1]))];
+      if (Math.hypot(C[0] - mc[0], C[1] - mc[1]) < mr + len) { C[1] = mc[1] < canvas.height / 2 ? mc[1] + mr + len + 34 * u : mc[1] - mr - len - 34 * u; }
+      const dd = Math.hypot(C[0] - mc[0], C[1] - mc[1]);
+      ctx.setLineDash([3 * u, 4 * u]); ctx.beginPath(); ctx.moveTo(mc[0] + (C[0] - mc[0]) / dd * mr, mc[1] + (C[1] - mc[1]) / dd * mr); ctx.lineTo(C[0], C[1]); ctx.stroke(); ctx.setLineDash([]);
+      for (const n of names) {
+        const v = VEC[s.orientation[n]], tip = [C[0] + v[0] * len, C[1] + v[1] * len], a = Math.atan2(v[1], v[0]), ah = 11 * u;
+        ctx.strokeStyle = COLOR[n]; ctx.lineWidth = 4 * u; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(C[0], C[1]); ctx.lineTo(tip[0], tip[1]); ctx.stroke();
+        ctx.fillStyle = COLOR[n]; ctx.beginPath(); ctx.moveTo(tip[0] + Math.cos(a) * ah, tip[1] + Math.sin(a) * ah);
+        ctx.lineTo(tip[0] + Math.cos(a + 2.4) * ah, tip[1] + Math.sin(a + 2.4) * ah); ctx.lineTo(tip[0] + Math.cos(a - 2.4) * ah, tip[1] + Math.sin(a - 2.4) * ah); ctx.fill();
+        label(n, tip[0] + v[0] * 18 * u, tip[1] + v[1] * 26 * u, u, v[0] > 0 ? "left" : v[0] < 0 ? "right" : "center");
+      }
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(C[0], C[1], 4 * u, 0, 7); ctx.fill();
+    } else if (step === 2) {
+      dim(0.5); mask(s.blue);
+      if (s.tumor) {
+        seg2(s.xEnd[0], s.xEnd[1], "#ffe14d", u, k); seg2(s.yEnd[0], s.yEnd[1], "#ffe14d", u, k);
+        label(s.xPx + " px", (s.xEnd[1][0] + 1) * k + 8 * u, (s.xEnd[0][1] + 0.5) * k, u, "left");
+        label(s.yPx + " px", (s.yEnd[0][0] + 0.5) * k, (s.yEnd[1][1] + 1) * k + 18 * u, u, "center");
+      } else label("No blue-tinted pixels", canvas.width / 2, 24 * u, u, "center");
+    } else if (step === 3) {
+      dim(0.6); mask(s.bright);
+      const [a, b] = s.spanEnds; seg2(a, b, "#ffffff", u, k);
+      const horiz = a[1] === b[1], txt = s.spanPx + " px = " + s.skullMm + " mm";
+      if (horiz) label(txt, (a[0] + b[0]) / 2 * k, (a[1] + 0.5) * k - 18 * u, u, "center");
+      else label(txt, (a[0] + 0.5) * k + 10 * u, (a[1] + b[1]) / 2 * k, u, "left");
+    }
+  }
+
+  function row(k, v) { return "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>"; }
+  function describe() {
+    const s = scans[state.scan], step = state.step, [w, h] = s.size, names = Object.keys(s.orientation);
+    const what = s.skullAxis === "depth" ? "depth" : "width";
+    let title, text, rows = "";
+    if (step === 0) {
+      title = "What the program is given";
+      text = "A " + w + " by " + h + " grid of red, green and blue values, and one number typed in by the user: the patient's skull " + what + ". Nothing else. The small colored lines in the corner are the only clue to which way the slice is facing.";
+      rows = row("Image size", w + " × " + h + " px") + row("Skull " + what + ", given", s.skullMm + " mm") + row("Pixels to check", fmt(w * h));
+    } else if (step === 1) {
+      title = "Which way is the patient facing?";
+      text = "The program collects the pixels that are exactly pure " + names.map((n) => COLOR_NAME[n].toLowerCase()).join(" or ") + ", finds the corner where the two lines meet, and checks which way each line extends from it.";
+      rows = names.map((n) => row('<i style="background:' + COLOR[n] + '"></i>' + COLOR_NAME[n] + " line, " + MEANS[n], "points " + s.orientation[n])).join("")
+        + row("Plane", s.plane) + row("Across the image", AXIS[s.horizontal]) + row("Down the image", AXIS[s.vertical]);
+    } else if (step === 2) {
+      title = "Is there a tumor, and how big in pixels?";
+      text = s.tumor
+        ? "Pixels that are clearly more blue than gray are kept. The widest row and the tallest column of blue pixels give the tumor's two sizes."
+        : "No pixel in this scan is more blue than gray, so the program reports that there is no tumor and stops measuring.";
+      rows = row("Blue-tinted pixels", fmt(s.nBlue) + " (" + s.bluePct.toFixed(2) + "%)") + (s.tumor ? row("Widest row", s.xPx + " px") + row("Tallest column", s.yPx + " px") : row("Tumor", "None found"));
+    } else if (step === 3) {
+      title = "How big is a pixel?";
+      text = "The brightest pixels are bone and scalp. The program finds where they are farthest apart " + (s.spanEnds[0][1] === s.spanEnds[1][1] ? "across" : "down") + " the image, which is the " + AXIS[s.orientation.Right ? "Right" : "Posterior"] + " axis on this slice, and sets that span equal to the skull " + what + ".";
+      rows = row("Bright pixels", fmt(s.nBright)) + row("Widest span", s.spanPx + " px") + row("Skull " + what + ", given", s.skullMm + " mm") + row("Scale", s.mmPerPx.toFixed(3) + " mm per px");
+    } else {
+      const { ang } = standard(s);
+      title = s.tumor ? "The tumor, in millimeters" : "No tumor in this scan";
+      text = (ang ? "The image is turned so that superior is at the top. " : "This image is already in standard orientation. ") + (s.tumor ? "Each pixel count is multiplied by the scale and labeled with the axis it lies along. " : "With no blue-tinted pixels there is nothing to measure. ") + UNMEASURED[s.plane];
+      rows = s.tumor ? row(s.xLabel.replace(/ extent/, ""), s.xMm.toFixed(1) + " mm") + row(s.yLabel.replace(/ extent/, ""), s.yMm.toFixed(1) + " mm") + row("From", s.xPx + " × " + s.yPx + " px at " + s.mmPerPx.toFixed(3)) : row("Tumor", "None found") + row("Scale", s.mmPerPx.toFixed(3) + " mm per px");
+    }
+    panel.innerHTML = '<div class="n">Step ' + (step + 1) + " of 5</div><h3>" + title + "</h3><p>" + text + "</p><dl>" + rows + "</dl>"
+      + '<div class="scan-nav"><button type="button" id="prevStep"' + (step === 0 ? " disabled" : "") + '>Back</button><button type="button" class="primary" id="nextStep">' + (step === 4 ? "Next scan" : "Next step") + "</button></div>";
+    document.getElementById("prevStep").addEventListener("click", () => { if (state.step > 0) { state.step--; render(); document.getElementById("prevStep").focus(); } });
+    document.getElementById("nextStep").addEventListener("click", () => { if (state.step < 4) state.step++; else { state.scan = (state.scan + 1) % scans.length; state.step = 0; } render(); document.getElementById("nextStep").focus(); });
+    canvas.setAttribute("aria-label", "Scan " + s.id + ", " + s.plane.toLowerCase() + " slice. " + title + ". " + text);
+  }
+  function render() {
+    document.querySelectorAll("#scanSeg button").forEach((b, i) => b.setAttribute("aria-pressed", i === state.scan));
+    document.querySelectorAll("#stepSeg button").forEach((b, i) => b.setAttribute("aria-pressed", i === state.step));
+    draw(); describe();
+  }
+  render();
+  Charts.onResize(draw).observe(canvas.parentElement);
+
+  /* Table 2 */
+  const tb = document.querySelector("#resultsTable tbody");
+  for (const s of scans) {
+    const tr = document.createElement("tr");
+    const markers = Object.keys(s.orientation).map((n) => n + " " + s.orientation[n]).join(", ");
+    const size = s.tumor ? s.xLabel.replace(/^.*\((.*)\)$/, "$1") + " " + s.xMm.toFixed(1) + " mm, " + s.yLabel.replace(/^.*\((.*)\)$/, "$1") + " " + s.yMm.toFixed(1) + " mm" : '<span class="no">No tumor</span>';
+    tr.innerHTML = '<td data-n="' + s.id + '"><span>' + s.id + '</span></td><td data-label="Plane">' + s.plane + '</td><td data-label="Markers">' + markers + '</td><td class="r" data-label="Skull given">' + s.skullMm + ' mm</td><td class="r" data-label="Span">' + s.spanPx + ' px</td><td class="r" data-label="Scale">' + s.mmPerPx.toFixed(3) + ' mm/px</td><td data-label="Tumor size">' + size + "</td>";
+    tb.appendChild(tr);
+  }
+  window.__scan = { scans, state, render };
+})();
+</script>
+</body></html>
