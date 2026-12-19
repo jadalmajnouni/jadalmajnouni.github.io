@@ -16,12 +16,12 @@
 <main id="main" class="wrap article-body" data-life="article">
   <header class="article-head intro has-scene">
     <div class="head-title">
-    <div class="eyebrow">Project 01 · Stochastic simulation · Virology</div>
+    <div class="eyebrow">Simulation · Independent project, 2026</div>
     <h1>Why most HIV exposures never become infections</h1>
     </div>
     <div class="head-text">
-    <div class="byline"><span>Jad Almajnouni</span><span>Independent project, 2026</span><span><a href="https://github.com/jadalmajnouni/stochastic-viral-dynamics">Code on GitHub</a></span><span>Python · Gillespie, SDEs</span></div>
-    <p class="dek">A deterministic model says any virus with a reproduction number above one always takes off. Real infections start from a handful of virions, where chance decides. I simulated the first days of HIV infection with exact stochastic simulation and stochastic differential equations to measure how often an exposure dies out, and how much a neutralizing antibody lowers the odds.</p>
+    <div class="byline"><span>Solo project</span><span><a href="https://github.com/jadalmajnouni/stochastic-viral-dynamics">Code on GitHub</a></span><span>Python · Gillespie, SDEs</span></div>
+    <p class="dek">A deterministic model says any virus with a reproduction number above one always takes off. Real infections start from a handful of virions, where chance decides. I simulated the first days of HIV infection to measure how often an exposure dies out, and how much a neutralizing antibody lowers the odds.</p>
     </div>
     <div class="head-scene"><div class="scene-box" id="headScene" data-aria="Animated illustration of the model"></div><div class="cap">Each exposure starts with one virion. Cleared virions leave an ×; infected cells pass the eclipse phase (dashed), then release a burst. About 15% of exposures take hold.</div></div>
   </header>
@@ -42,43 +42,26 @@
     <div class="readout" id="simReadout"></div>
     <div class="legend" id="simLegend"></div>
     <div class="chart" id="simChart"></div>
-    <figcaption><b>Each line is one exposure</b>, tracking virions plus infected cells. Most die out within hours (gray lines, with a dot where the last virion or infected cell disappears). The ones that survive the first few generations grow almost deterministically to a peak a week to ten days after exposure. Below 200 virus particles and infected cells, the simulation is exact (Gillespie); above that, it switches to the chemical Langevin equation, a stochastic differential equation.</figcaption>
+    <figcaption><b>Each line is one exposure.</b> Most die out within hours (gray, with a dot where the last virion or infected cell disappears). The few that survive the first generations grow to a peak a week to ten days later.</figcaption>
   </figure>
 
   <article class="prose">
     <h2>The question</h2>
-    <p>The standard model of HIV in the body is a set of ordinary differential equations: target cells get infected, infected cells make virus, virus gets cleared. Early in infection its key number is R₀, the average number of newly infected cells each infected cell produces. Estimates for HIV put R₀ around 8. In the deterministic model, any R₀ above 1 means the infection always grows.</p>
-    <p>That can't be the whole story. The chance of HIV transmission per sexual exposure is well under 1%, and about three quarters of heterosexual infections trace back to a single founder virus (Keele et al. 2008). At the start of an infection there are only a few virions, and each one is far more likely to be cleared than to infect a cell. The early phase is a game of chance, so it needs a stochastic model.</p>
+    <p>The standard model of HIV in the body is a set of differential equations with one key number, R₀: the average number of cells that each infected cell goes on to infect. For HIV it is about 8 (Ribeiro et al. 2010), and in that model anything above 1 always grows. Yet the chance of transmission per sexual exposure is well under 1%, and about three quarters of heterosexual infections trace back to a single founder virus (Keele et al. 2008). At the start there are only a few virions, and each is far more likely to be cleared than to infect a cell. That is a game of chance, so it needs a model with chance in it.</p>
 
-    <h2>Model</h2>
-    <p>I track four populations: target cells (T), infected cells in the eclipse phase before they make virus (E), productively infected cells (I), and infectious virions (V). Each arrow below is a random event that happens at the listed rate.</p>
+    <h2>The model</h2>
+    <p>I track target cells (T), newly infected cells that are not yet making virus (E), productive infected cells (I) and free virions (V). Each line below is a random event with its rate. The rates are published estimates (Ramratnam et al. 1999; Markowitz et al. 2003), with production and infection set so that R₀ = 8. An antibody blocks a fixed fraction φ of infection events.</p>
     <div class="eq">infection     T + V → E          rate β·T·V      (antibody blocks a fraction φ)
 eclipse ends  E → I              rate k·E         k = 1 / day
 cell death    I → ∅              rate δ·I         δ = 1 / day
 production    I → I + V          rate p·I
 clearance     V → ∅              rate c·V         c = 23 / day
 target cells  ∅ → T,  T → ∅      rate λ,  d_T·T</div>
-    <p>Clearance, death and eclipse rates are standard estimates from HIV studies (Ramratnam et al. 1999; Markowitz et al. 2003). I set the virion production and infection rates so that R₀ = 8 (Ribeiro et al. 2010). A neutralizing antibody is modeled as blocking a fixed fraction φ of infection events.</p>
+    <p>While the numbers are small I simulate every event exactly with the Gillespie algorithm (Gillespie 1977). Once an infection passes 200 virions and infected cells, the chance that it dies out is negligible, so the simulation switches to a stochastic differential equation, the chemical Langevin equation (Gillespie 2000), which is much faster. As a check, the chance of extinction can also be worked out on paper as a branching process. Every simulated probability lands within two standard errors of that formula.</p>
 
-    <h3>Three ways to solve it</h3>
-    <ul>
-      <li><b>Exact stochastic simulation.</b> The Gillespie algorithm draws the time to the next event and which event it is, one at a time. It is exact but slow once there are thousands of particles.</li>
-      <li><b>A stochastic differential equation.</b> Once populations are large, each reaction fires many times per small time step, and the count of firings is close to normal. That gives the chemical Langevin equation, which I integrate with the Euler–Maruyama method. The noise term for each reaction scales with the square root of its rate.</li>
-      <li><b>A closed-form check.</b> While target cells are plentiful, each virion's lineage is a branching process, and the probability that it dies out solves a fixed-point equation. This gives the exact answer the simulations should match.</li>
-    </ul>
-    <p>The full simulation is a hybrid: Gillespie until the infection reaches 200 particles and infected cells, then the SDE. At 200, the chance of extinction is negligible, so nothing is lost by switching.</p>
-  </article>
-
-  <figure class="fig">
-    <div class="fig-head"><div class="fig-title">Table 1. Gillespie simulation against the branching-process formula</div></div>
-    <div class="scroll"><table class="data" id="checkTable"></table></div>
-    <figcaption><b>Every simulated probability falls within two standard errors of the formula.</b> 20,000 simulated exposures per row for one virion, 4,000 for ten.</figcaption>
-  </figure>
-
-  <article class="prose">
-    <h2>Results</h2>
-    <h3>Most single-virion exposures die out</h3>
-    <p>With R₀ = 8, a single virion reaching target cells starts an infection only 14.6% of the time. The reason is the first step. A free virion is cleared at 23 per day and infects at under 5 per day, so 83% of virions are cleared before they ever infect a cell. Even an infected cell's lineage can fail if its first few progeny are cleared. Ten virions establish infection 79% of the time, and thirty make it 99% certain.</p>
+    <h2>What it shows</h2>
+    <p><b>Most single-virion exposures die out.</b> A free virion is cleared at 23 per day and infects at under 5 per day, so 83% are cleared before they infect a cell, and an infected cell's lineage can still fail if its first few virions are cleared. One virion starts an infection 14.6% of the time. Ten do so 79% of the time, and thirty make it 99% certain.</p>
+    <p><b>Antibodies cut the risk long before they stop infection outright.</b> Blocking more than 89.4% of infection events pushes R₀ below 1, and then no exposure can grow. But the risk from a single virion is already 2.1-fold lower at 50%, 8.3-fold lower at 80% and 18-fold lower at 85%. That fits the Antibody Mediated Prevention trials of the antibody VRC01, which protected against viruses it neutralized potently and did little against the rest (Corey et al. 2021).</p>
   </article>
 
   <figure class="fig" id="fig-dose">
@@ -89,26 +72,11 @@ target cells  ∅ → T,  T → ∅      rate λ,  d_T·T</div>
   </figure>
 
   <article class="prose">
-    <h3>Antibodies cut risk well before they stop infection outright</h3>
-    <p>An antibody that blocks infection events lowers R₀. Once it blocks more than 89.4% of events, R₀ falls below 1 and no exposure can grow. But the per-virion risk falls steeply long before that point: 2.1-fold at 50% neutralization, 8.3-fold at 80%, and 18-fold at 85%. Each blocked infection event gives the immune system's clearance another chance to win the race.</p>
-    <p>This is consistent with what the Antibody Mediated Prevention trials found for the broadly neutralizing antibody VRC01 (Corey et al. 2021). It prevented infection by viruses it neutralized potently, and did little against viruses it neutralized weakly. In this model, the difference between 80% and 90% neutralization is the difference between partial protection and complete protection.</p>
-  </article>
-
-  <figure class="fig" id="fig-neut">
-    <div class="fig-head"><div class="fig-title">Figure 3. Per-virion establishment probability and R₀ against neutralization</div></div>
-    <div class="legend" id="neutLegend"></div>
-    <div class="chart" id="neutChart"></div>
-    <figcaption><b>Risk drops to zero at 89.4% neutralization, where R₀ crosses 1.</b> Most of the fall happens before that threshold.</figcaption>
-  </figure>
-
-  <article class="prose">
-    <h3>Infections that take hold run ahead of the deterministic model</h3>
-    <p>I ran single-virion exposures until 600 had established infection (that took 4,130 exposures, an establishment rate of 14.5%, matching the formula). Among those 600, infectious virus reached 1,000 per mL at a median of 5.25 days, against 6.0 days for the deterministic model started from one virion. The middle 90% ranged from 4.0 to 7.75 days.</p>
-    <p>The stochastic infections are faster because they are selected. The ones that survive are the ones that got lucky early, with infected cells that happened to release virus quickly. The deterministic model averages over lineages that mostly die, so it underestimates how fast a surviving infection grows. This matters for the window period between exposure and a positive test.</p>
+    <p><b>Infections that take hold run ahead of the deterministic model.</b> Among 600 simulated infections that took hold, virus reached 1,000 per mL at a median of 5.25 days, against 6.0 days for the deterministic model. The survivors are the lucky ones, whose first infected cells happened to release virus quickly, while the deterministic model averages over lineages that mostly die. This matters for the window between exposure and a positive test.</p>
   </article>
 
   <figure class="fig" id="fig-traj">
-    <div class="fig-head"><div class="fig-title">Figure 4. Viral load in 600 established infections</div></div>
+    <div class="fig-head"><div class="fig-title">Figure 3. Viral load in 600 established infections</div></div>
     <div class="legend" id="trajLegend"></div>
     <div class="chart" id="trajChart"></div>
     <figcaption><b>Stochastic infections peak earlier than the deterministic curve.</b> Shaded bands show the middle 50% and 90% of trajectories. After the peak, target cells run out and every trajectory settles to a similar level, since this model has no adaptive immune response.</figcaption>
@@ -117,20 +85,18 @@ target cells  ∅ → T,  T → ∅      rate λ,  d_T·T</div>
   <article class="prose">
     <h2>What this leaves out</h2>
     <ul>
-      <li><b>The mucosal barrier.</b> The model starts once virions reach target cells. Most of the protection against sexual transmission happens before that, at the mucosa.</li>
-      <li><b>Antibody dynamics.</b> Neutralization is a fixed fraction here. In reality it depends on antibody concentration at the site of exposure, which varies with time since dosing, and on how sensitive each viral strain is.</li>
-      <li><b>Other immune responses.</b> There are no T cell or innate responses, which is why viral load settles at a level set only by target-cell supply after the peak.</li>
-      <li><b>Burst versus continuous release.</b> Infected cells release virions one at a time. Pearson et al. (2011) showed that burst release changes extinction probabilities, which would be a direct extension.</li>
+      <li><b>The mucosal barrier.</b> The model starts once virions reach target cells. Most protection against sexual transmission happens before that.</li>
+      <li><b>Antibody levels.</b> Neutralization is a fixed fraction here. In the body it depends on the antibody concentration, which falls after each dose, and on the viral strain.</li>
+      <li><b>The rest of the immune system.</b> There are no T cell or innate responses, which is why viral load settles at a level set only by the supply of target cells.</li>
     </ul>
 
     <h2>Code</h2>
-    <p>Repository: <a href="https://github.com/jadalmajnouni/stochastic-viral-dynamics">github.com/jadalmajnouni/stochastic-viral-dynamics</a>. The code is a small Python package. <code>viral/theory.py</code> holds the branching-process solution, <code>viral/gillespie.py</code> the exact simulator, <code>viral/langevin.py</code> the vectorized Euler–Maruyama integrator, and <code>viral/experiments.py</code> every experiment on this page. Running <code>viral-dynamics experiments</code> reproduces every number here from a fixed seed in about 30 seconds. Tests check the simulator against the formula on every push.</p>
+    <p>The code is a small Python package with tests, at <a href="https://github.com/jadalmajnouni/stochastic-viral-dynamics">github.com/jadalmajnouni/stochastic-viral-dynamics</a>. One command reproduces every number on this page from a fixed seed in about 30 seconds.</p>
 
     <h2>References</h2>
     <ol class="refs">
       <li>Gillespie DT. Exact stochastic simulation of coupled chemical reactions. <i>Journal of Physical Chemistry</i>. 1977;81(25):2340-2361.</li>
       <li>Gillespie DT. The chemical Langevin equation. <i>Journal of Chemical Physics</i>. 2000;113(1):297-306.</li>
-      <li>Pearson JE, Krapivsky P, Perelson AS. Stochastic theory of early viral infection: continuous versus burst production of virions. <i>PLoS Computational Biology</i>. 2011;7(2):e1001058.</li>
       <li>Ribeiro RM, Qin L, Chavez LL, Li D, Self SG, Perelson AS. Estimation of the initial viral growth rate and basic reproductive number during acute HIV-1 infection. <i>Journal of Virology</i>. 2010;84(12):6096-6102.</li>
       <li>Ramratnam B, Bonhoeffer S, Binley J, et al. Rapid production and clearance of HIV-1 and hepatitis C virus assessed by large volume plasma apheresis. <i>The Lancet</i>. 1999;354(9192):1782-1785.</li>
       <li>Markowitz M, Louie M, Hurley A, et al. A novel antiviral intervention results in more accurate assessment of human immunodeficiency virus type 1 replication dynamics and T-cell decay in vivo. <i>Journal of Virology</i>. 2003;77(8):5037-5038.</li>
@@ -138,7 +104,7 @@ target cells  ∅ → T,  T → ∅      rate λ,  d_T·T</div>
       <li>Corey L, Gilbert PB, Juraska M, et al. Two randomized trials of neutralizing antibodies to prevent HIV-1 acquisition. <i>New England Journal of Medicine</i>. 2021;384(11):1003-1014.</li>
     </ol>
   </article>
-  <nav class="next"><a href="index.html">All projects</a></nav>
+  <nav class="next"><a href="index.html">All projects</a><a href="striker.html">Next: the syringe striker</a></nav>
 </main>
 {{FOOT}}
 <script src="assets/charts.js"></script>
@@ -204,11 +170,6 @@ target cells  ∅ → T,  T → ∅      rate λ,  d_T·T</div>
   }
 
   /* ---------- static figures ---------- */
-  const tbl = document.getElementById("checkTable");
-  tbl.innerHTML = "<thead><tr><th>Neutralization</th><th class='r'>Virions</th><th class='r'>Simulated</th><th class='r'>± 1 SE</th><th class='r'>Formula</th></tr></thead>";
-  const tb = document.createElement("tbody");
-  D.check.forEach((r) => { const tr = document.createElement("tr"); [pct(r.phi, 0), r.v0, pct(r.ssa, 2), pct(r.se, 2), pct(r.theory, 2)].forEach((v, i) => { const td = document.createElement("td"); if (i) td.className = "r"; td.textContent = v; tr.append(td); }); tb.append(tr); });
-  tbl.append(tb);
   const cols = () => [css("--s1"), css("--s3"), css("--s2"), css("--ink-3")];
   function legend(id, items) { const lg = document.getElementById(id); lg.replaceChildren(); items.forEach(([n, c, dash]) => { const s = document.createElement("span"); const i = document.createElement("i"); if (dash) { i.style.background = "transparent"; i.style.borderTop = "2px dashed " + c; i.style.height = "0"; } else i.style.background = c; s.append(i, n); lg.append(s); }); }
   function drawStatic() {
@@ -218,13 +179,6 @@ target cells  ∅ → T,  T → ∅      rate λ,  d_T·T</div>
       x: { min: 0, max: 3, ticks: [0, 1, 2, 3], fmt: (v) => String(Math.round(Math.pow(10, v))), label: "Virions reaching target cells (log scale)" },
       y: { min: 0, max: 100, ticks: [0, 25, 50, 75, 100], fmt: (v) => v + "%" }, tipX: (x) => Math.round(Math.pow(10, x)) + " virions", aria: "Establishment probability by inoculum" });
     legend("doseLegend", D.dose.curves.map((cv, k) => [Math.round(cv.phi * 100) + "% of infection events blocked (R₀ " + cv.r0.toFixed(1) + ")", C[k]]));
-    const thr = D.neut.threshold * 100;
-    line(document.getElementById("neutChart"), { height: 280,
-      series: [{ name: "Per-virion risk", color: C[0], pts: D.neut.phi.map((f, i) => [f * 100, D.neut.p1[i] * 100]), dots: [50, 80, 85].map((f) => [f, (1 - qOf(f / 100)) * 100]), fmt: (v) => v.toFixed(2) + "%" }],
-      vlines: [{ x: thr, label: "R₀ = 1 at " + thr.toFixed(1) + "%" }],
-      x: { min: 0, max: 95, ticks: [0, 20, 40, 60, 80, 95], fmt: (v) => v + "%", label: "Infection events blocked by antibody" },
-      y: { min: 0, max: 16, ticks: [0, 4, 8, 12, 16], fmt: (v) => v + "%" }, tipX: (x) => Math.round(x) + "% blocked", aria: "Per-virion establishment probability by neutralization" });
-    legend("neutLegend", [["Chance one virion starts an infection", C[0]]]);
     const T = D.traj, pts = (a) => T.t.map((t, i) => [t, Math.max(a[i], 1)]);
     line(document.getElementById("trajChart"), { height: 320,
       areas: [{ lo: pts(T.q05), hi: pts(T.q95), fill: `color-mix(in srgb, ${C[0]} 14%, transparent)` }, { lo: pts(T.q25), hi: pts(T.q75), fill: `color-mix(in srgb, ${C[0]} 26%, transparent)` }],
