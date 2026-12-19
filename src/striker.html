@@ -12,75 +12,57 @@
 <meta property="og:image:height" content="1254">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-  .model-fig { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px 36px; align-items: center; }
-  .model-stage { position: relative; aspect-ratio: 4 / 5; max-height: 560px; width: 100%; border-radius: 8px; background: radial-gradient(ellipse at 50% 38%, #ffffff 0%, #eef2f0 78%); overflow: hidden; }
+  .model-fig { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px 28px; align-items: center; }
+  .model-stage { aspect-ratio: 4 / 5; max-height: 520px; width: 100%; background: #f3f3f3; border-radius: 3px; overflow: hidden; }
   .model-stage model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
-  .model-stage .hint { position: absolute; left: 12px; bottom: 10px; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); pointer-events: none; }
-  .parts { list-style: none; margin: 0; padding: 0; counter-reset: part; font-family: var(--font-display); font-size: 0.92rem; }
-  .parts li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-top: 1px solid var(--rule); line-height: 1.4; color: var(--ink-2); }
-  .parts li:first-child { border-top: 0; }
-  .parts i { width: 12px; height: 12px; border-radius: 3px; margin-top: 4px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
-  .parts b { color: var(--ink); font-weight: 650; display: block; }
-  .steps { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); font-family: var(--font-display); font-size: 0.88rem; line-height: 1.4; color: var(--ink-2); }
-  .steps li { counter-increment: step; padding: 12px 14px 4px 0; }
-  .steps li + li { padding-left: 14px; border-left: 1px solid var(--rule); }
-  .steps li::before { content: counter(step); display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); margin-bottom: 4px; }
-  .steps b { color: var(--ink); font-weight: 650; }
-  @media (max-width: 760px) { .model-fig { grid-template-columns: 1fr; } .model-stage { aspect-ratio: 1 / 1; } .steps { grid-template-columns: 1fr 1fr; } .steps li:nth-child(3) { padding-left: 0; border-left: 0; } .steps li:nth-child(n+3) { border-top: 1px solid var(--rule); } }
+  .parts { list-style: none; margin: 0; padding: 0; font-size: 0.92rem; line-height: 1.45; color: var(--ink-2); }
+  .parts li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 10px; padding: 8px 0; }
+  .parts i { width: 12px; height: 12px; margin-top: 5px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15); }
+  .parts b { color: var(--ink); display: block; }
+  .steps { margin: 16px 0 0; padding-left: 1.3em; font-size: 0.95rem; }
+  .steps li { margin-bottom: 0.2em; }
+  @media (max-width: 640px) { .model-fig { grid-template-columns: 1fr; } .model-stage { aspect-ratio: 1 / 1; } }
 
-  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .shot { margin: 0; min-width: 0; }
-  .shot .frame { aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; background: #e9edeb; border: 1px solid var(--rule); }
+  .shot .frame { aspect-ratio: 3 / 4; overflow: hidden; background: #eee; border-radius: 3px; }
   .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .shot .frame.contain { background: #fff; } .shot .frame.contain img { object-fit: contain; padding: 10px; }
-  .shot .n { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-top: 10px; }
-  .shot h4 { font-family: var(--font-display); font-weight: 650; font-size: 0.98rem; margin: 2px 0 4px; }
-  .shot p { font-family: var(--font-display); font-size: 0.86rem; line-height: 1.45; color: var(--ink-2); margin: 0; }
-  @media (max-width: 640px) { .shots { grid-template-columns: 1fr; } .shot { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 14px; align-items: start; } .shot .frame { grid-row: span 3; } .shot .n { margin-top: 0; } }
+  .shot .frame.contain { background: #fff; border: 1px solid var(--rule); } .shot .frame.contain img { object-fit: contain; padding: 8px; }
+  .shot h4 { font-size: 0.98rem; margin: 10px 0 4px; }
+  .shot p { font-size: 0.9rem; line-height: 1.45; color: var(--ink-2); margin: 0; }
+  @media (max-width: 640px) { .shots { grid-template-columns: 1fr; } .shot { display: grid; grid-template-columns: 120px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 4px 14px; align-items: start; } .shot .frame { grid-row: span 2; } .shot h4 { margin-top: 0; } }
 
-  .funnel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 6px 0 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
-  .funnel div { padding: 14px 16px 16px 0; font-family: var(--font-display); font-size: 0.86rem; color: var(--ink-2); line-height: 1.35; }
-  .funnel div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
-  .funnel b { display: block; font-weight: 750; font-stretch: 112%; font-size: 1.9rem; line-height: 1; color: var(--ink); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
-  .funnel div:last-child b { color: var(--accent); }
-  .side-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 20px 40px; align-items: start; max-width: var(--wide); }
-  .side-photo figure { margin: 0.4em 0 0; }
-  .side-photo img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); }
+  .side-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 230px); gap: 16px 28px; align-items: start; }
+  .side-photo figure { margin: 4.6em 0 0; }
+  .side-photo img { display: block; width: 100%; height: auto; border-radius: 3px; }
   .side-photo figcaption { margin-top: 8px; }
-  @media (max-width: 760px) { .side-photo { grid-template-columns: 1fr; } .side-photo figure { max-width: 320px; } .funnel { grid-template-columns: 1fr 1fr; } .funnel div:nth-child(3) { padding-left: 0; border-left: 0; } .funnel div:nth-child(n+3) { border-top: 1px solid var(--rule); } }
+  @media (max-width: 640px) { .side-photo { grid-template-columns: 1fr; } .side-photo figure { margin-top: 0; max-width: 300px; } }
 
   table.crit td, table.crit th { vertical-align: top; }
-  table.crit td:first-child { font-weight: 650; color: var(--ink); white-space: nowrap; }
-  table.crit small { display: block; font-weight: 400; color: var(--ink-3); font-size: 0.78rem; }
-  .pill { display: inline-block; font-size: 0.74rem; font-weight: 650; padding: 2px 9px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
-  .pill.met { color: var(--ok); } .pill.pending { color: var(--warn); }
+  table.crit td:first-child { font-weight: 600; white-space: nowrap; }
+  .met { color: var(--ok); font-weight: 600; white-space: nowrap; } .pending { color: var(--warn); font-weight: 600; white-space: nowrap; }
   @media (max-width: 640px) {
     table.crit, table.crit tbody { display: block; width: 100%; min-width: 0; }
     table.crit thead { display: none; }
-    table.crit tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; padding: 14px 0; border-top: 1px solid var(--rule); }
-    table.crit tr:first-child { border-top: 2px solid var(--ink); }
+    table.crit tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; padding: 12px 0; border-top: 1px solid var(--rule); }
     table.crit td { display: block; padding: 0; border: 0; }
     table.crit td:nth-child(1) { grid-column: 1; grid-row: 1; white-space: normal; }
     table.crit td:nth-child(4) { grid-column: 2; grid-row: 1; }
     table.crit td:nth-child(2), table.crit td:nth-child(3) { grid-column: 1 / -1; }
-    table.crit td[data-label]::before { content: attr(data-label); display: block; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 1px; }
+    table.crit td[data-label]::before { content: attr(data-label) ": "; color: var(--ink-3); }
   }
-  .two-charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin: 36px 0; }
+  .two-charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; margin: 40px 0; }
   .two-charts figure.fig { margin: 0; }
-  @media (max-width: 860px) { .two-charts { grid-template-columns: 1fr; } }
-  .cv-fig img, .poster-fig img { display: block; width: 100%; height: auto; border-radius: 6px; }
-  .poster-fig a.frame { display: block; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
-  .files { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; font-family: var(--font-display); font-size: 0.92rem; }
-  .files a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding-inline: 15px; border-radius: 9px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); text-decoration: none; transition: border-color 150ms; }
-  .files a:hover { border-color: var(--ink-3); }
-  .team { font-family: var(--font-display); font-size: 0.92rem; color: var(--ink-2); }
+  @media (max-width: 640px) { .two-charts { grid-template-columns: 1fr; gap: 40px; } }
+  .cv-fig img, .poster-fig img { display: block; width: 100%; height: auto; }
+  .poster-fig a.frame { display: block; border: 1px solid var(--rule); }
 </style>
 </head><body>
 {{BAR}}
-<main id="main" class="wrap article-body" data-life="article">
-  <header class="article-head intro">
+<main id="main" class="wrap">
+  <header class="article-head">
     <div class="head-title">
-    <div class="eyebrow">Engineering design · EGR 101L · Duke University, Fall 2026</div>
+    <div class="eyebrow">Engineering design class (EGR 101L), Duke University, Fall 2026</div>
     <h1>A spring-loaded striker that clears air bubbles from syringes</h1>
     </div>
     <div class="head-text">
@@ -89,18 +71,17 @@
     </div>
   </header>
 
-  <section class="findings" aria-label="Key results">
-    <div class="finding"><div class="big">41 of 42</div><div class="what">trials cleared in four taps or fewer across three operators. Hand flicking failed the same test for all three.</div></div>
-    <div class="finding"><div class="big">1.6 → 4.2</div><div class="what">ease of use out of 5, flicking against the striker, rated by ten testers</div></div>
-    <div class="finding"><div class="big">500 uses</div><div class="what">with no loss of function, ten times the durability target</div></div>
-  </section>
+  <ul class="findings">
+    <li><b>41 of 42</b> trials cleared in four taps or fewer across three operators. Hand flicking failed the same test for all three.</li>
+    <li>Ten testers rated ease of use <b>4.2 out of 5</b> for the striker, against 1.6 for flicking.</li>
+    <li><b>500 uses</b> with no loss of function, ten times the durability target.</li>
+  </ul>
 
   <figure class="fig" id="fig-model">
-    <div class="fig-head"><div class="fig-title">Figure 1. The final design</div><span class="label">3D model · drag to rotate</span></div>
+    <div class="fig-head"><div class="fig-title">Figure 1. The final design</div><span class="label">3D model, drag to rotate</span></div>
     <div class="model-fig">
       <div class="model-stage">
         <model-viewer src="assets/projects/striker/striker.glb" poster="assets/projects/striker/final-cad.png" alt="3D model of the striker: a hexagonal sleeve holding a syringe upright, with a hinged arm, striker tip and trigger lever on one side" camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="18deg" interaction-prompt="none" camera-orbit="-35deg 72deg 105%" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 160deg auto" shadow-intensity="0.7" shadow-softness="1" exposure="1.05" environment-image="neutral" loading="eager" touch-action="pan-y" disable-zoom></model-viewer>
-        <span class="hint" aria-hidden="true">Drag to rotate</span>
       </div>
       <ul class="parts">
         <li><i style="background:#80b4c8"></i><span><b>Syringe</b>A standard 10 mL Luer-lock syringe, unmodified. The device never touches the tip or the fluid path.</span></li>
@@ -129,13 +110,7 @@
     <article class="prose">
       <h2>Choosing a concept</h2>
       <p>We started wide and cut down in three passes. The team wrote 30 whole-solution ideas on cards, kept the nine strongest, and compared those against a baseline in two Pugh screening matrices. For each criterion, teammates argued opposite sides before the group marked a concept as better, the same or worse.</p>
-      <div class="funnel" role="list">
-        <div role="listitem"><b>30</b>ideas on cards</div>
-        <div role="listitem"><b>9</b>screened against a baseline</div>
-        <div role="listitem"><b>5</b>scored with weights</div>
-        <div role="listitem"><b>1</b>built</div>
-      </div>
-      <p style="margin-top:1em">Five concepts went on to a weighted scoring matrix: the elastic striker, contained mechanical tapping, acoustic vibration, a centrifuge, and a vacuum with an air-permeable membrane. The striker was the only one rated 5 out of 5 for sterility: it was the only concept that could be autoclaved and kept in the sterile field on the Mayo table. That is what decided it.</p>
+      <p>Five concepts went on to a weighted scoring matrix: the elastic striker, contained mechanical tapping, acoustic vibration, a centrifuge, and a vacuum with an air-permeable membrane. The striker was the only one rated 5 out of 5 for sterility: it was the only concept that could be autoclaved and kept in the sterile field on the Mayo table. That is what decided it.</p>
     </article>
     <figure>
       <img src="assets/projects/striker/whiteboard-screening.jpg" alt="A whiteboard with a hand-drawn screening matrix comparing concepts against design objectives using plus, zero and minus marks" width="768" height="960" loading="lazy">
@@ -148,17 +123,17 @@
     <div class="shots">
       <div class="shot">
         <div class="frame"><img src="assets/projects/striker/prototype-lowfi.jpg" alt="A hand holding a rough prototype made of a taped tube, LEGO beams and a gear, with a syringe standing in it" width="480" height="1440" loading="lazy"></div>
-        <div class="n">Low fidelity</div><h4>PVC, LEGO, tape and a spring</h4>
+        <h4>Low fidelity: PVC, LEGO, tape and a spring</h4>
         <p>Proved that a sprung arm could knock bubbles loose. It could not hold the striker steady, so every tap landed somewhere different.</p>
       </div>
       <div class="shot">
         <div class="frame"><img src="assets/projects/striker/prototype-printed.jpg" alt="A hand holding a 3D-printed green sleeve with an orange hinged arm and a syringe seated in it" width="900" height="1374" loading="lazy"></div>
-        <div class="n">Medium fidelity</div><h4>First printed version</h4>
+        <h4>Medium fidelity: first printed version</h4>
         <p>A hexagonal sleeve, a slotted arm and a trigger, 3D printed. This is the version that went through tuning, with swappable springs, tips, arm lengths and hinge positions.</p>
       </div>
       <div class="shot">
         <div class="frame contain"><img src="assets/projects/striker/final-cad.png" alt="CAD rendering of the final striker with six numbered parts" width="936" height="1371" loading="lazy"></div>
-        <div class="n">Final</div><h4>The tuned design</h4>
+        <h4>Final: the tuned design</h4>
         <p>The settings that won in testing, built into one design and printed in autoclave-rated resin.</p>
       </div>
     </div>
@@ -201,12 +176,12 @@
     <div class="scroll"><table class="data crit">
       <thead><tr><th>Criterion</th><th>Target</th><th>Result</th><th></th></tr></thead>
       <tbody>
-        <tr><td>Bubble removal</td><td data-label="Target">No bubble over 25 µL; under 250 µL of air per 10 mL</td><td data-label="Result">All 36 Phase A trials cleared visible bubbles in five strikes or fewer, with none over 25 µL left</td><td><span class="pill met">Met</span></td></tr>
-        <tr><td>Consistency</td><td data-label="Target">At least 95% of trials pass across three or more operators, and better than flicking</td><td data-label="Result">41 of 42 passed (98%). Flicking failed for all three operators</td><td><span class="pill met">Met</span></td></tr>
-        <tr><td>Ease of use</td><td data-label="Target">At least 80% of ten or more users rate it easier than flicking</td><td data-label="Result">9 of 10 rated it easier (1.6 against 4.2 out of 5)</td><td><span class="pill met">Met</span></td></tr>
-        <tr><td>Syringe fit</td><td data-label="Target">No change to standard syringes; attach and detach rated 4 of 5 or better</td><td data-label="Result">The sleeve grips the barrel from outside only. Average rating 4.0</td><td><span class="pill met">Met</span></td></tr>
-        <tr><td>Durability</td><td data-label="Target">50 uses with no loss of function</td><td data-label="Result">No loss of function after 500 uses, with wear under 0.1%</td><td><span class="pill met">Met</span></td></tr>
-        <tr><td>Sterility</td><td data-label="Target">Autoclave-rated materials, and survives an autoclave run</td><td data-label="Result">Printed in autoclave-rated resins. The autoclave run itself has not been done</td><td><span class="pill pending">Pending</span></td></tr>
+        <tr><td>Bubble removal</td><td data-label="Target">No bubble over 25 µL; under 250 µL of air per 10 mL</td><td data-label="Result">All 36 Phase A trials cleared visible bubbles in five strikes or fewer, with none over 25 µL left</td><td><span class="met">Met</span></td></tr>
+        <tr><td>Consistency</td><td data-label="Target">At least 95% of trials pass across three or more operators, and better than flicking</td><td data-label="Result">41 of 42 passed (98%). Flicking failed for all three operators</td><td><span class="met">Met</span></td></tr>
+        <tr><td>Ease of use</td><td data-label="Target">At least 80% of ten or more users rate it easier than flicking</td><td data-label="Result">9 of 10 rated it easier (1.6 against 4.2 out of 5)</td><td><span class="met">Met</span></td></tr>
+        <tr><td>Syringe fit</td><td data-label="Target">No change to standard syringes; attach and detach rated 4 of 5 or better</td><td data-label="Result">The sleeve grips the barrel from outside only. Average rating 4.0</td><td><span class="met">Met</span></td></tr>
+        <tr><td>Durability</td><td data-label="Target">50 uses with no loss of function</td><td data-label="Result">No loss of function after 500 uses, with wear under 0.1%</td><td><span class="met">Met</span></td></tr>
+        <tr><td>Sterility</td><td data-label="Target">Autoclave-rated materials, and survives an autoclave run</td><td data-label="Result">Printed in autoclave-rated resins. The autoclave run itself has not been done</td><td><span class="pending">Pending</span></td></tr>
       </tbody>
     </table></div>
     <figcaption>Targets were agreed with the client before any prototype was built.</figcaption>
@@ -220,7 +195,7 @@
   </article>
 
   <figure class="fig cv-fig">
-    <div class="fig-head"><div class="fig-title">Figure 6. From photo to verdict</div><span class="label">Python · OpenCV</span></div>
+    <div class="fig-head"><div class="fig-title">Figure 6. From photo to verdict</div><span class="label">Python and OpenCV</span></div>
     <img src="assets/projects/striker/cv-pipeline.png" alt="Diagram in three steps: a backlit photo where bubbles appear as dark rings, the same syringe with each bubble sized in microliters, and a verdict panel showing the largest bubble and total air against their limits" width="1320" height="1163" loading="lazy" style="max-width:720px;margin-inline:auto">
     <figcaption>Each bubble is sized from the photo, and the largest bubble and the total air are compared with the client's limits. The code and its tests are in the <a href="https://github.com/AravKaul20/bubble-counter-cv">bubble-counter-cv repository</a>.</figcaption>
   </figure>
@@ -236,10 +211,10 @@
 
     <h2>Team and files</h2>
     <p class="team">Team Bubbles: David Ngo, Jad Almajnouni, Arav Kaul, Aroovee Nandakumar and Micah Doberne-Schor. Nearly everything here was shared work. My own focus was the design of the device and the development of the OpenCV measurement tool. Thanks to Dr. Sam Spellicy, Dr. Roarke Horstmeyer, Dr. Sonia Bansal, Karstan Bock, Duke Bluesmith and our EGR 101 test operators.</p>
-    <div class="files">
-      <a href="assets/projects/striker/team-bubbles-poster.pdf">Final poster (PDF) <span aria-hidden="true">↓</span></a>
-      <a href="https://github.com/AravKaul20/bubble-counter-cv">Measurement code on GitHub <span aria-hidden="true">↗</span></a>
-    </div>
+    <ul class="files">
+      <li><a href="assets/projects/striker/team-bubbles-poster.pdf">Final poster (PDF)</a></li>
+      <li><a href="https://github.com/AravKaul20/bubble-counter-cv">Measurement code on GitHub</a></li>
+    </ul>
   </article>
 
   <figure class="fig poster-fig">
@@ -262,8 +237,6 @@
 {{FOOT}}
 
 <script src="assets/charts.js"></script>
-<script src="assets/life.js"></script>
-<script src="assets/site.js"></script>
 <script type="module" src="assets/vendor/model-viewer.min.js"></script>
 <script>
 (async function () {

@@ -3,10 +3,9 @@
 <title>Stochastic HIV Infection · Jad Almajnouni</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f3f5f4">
+<meta name="theme-color" content="#ffffff">
 <meta name="author" content="Jad Almajnouni">
 <link rel="stylesheet" href="assets/site.css">
 
@@ -23,35 +22,32 @@
 <meta name="twitter:card" content="summary_large_image">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<canvas id="life" aria-hidden="true"></canvas>
-<header class="bar"><div class="wrap">
-  <a class="mark" href="index.html" aria-label="Jad Almajnouni, home"><svg class="glider" width="22" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect x="6" y="0" width="5" height="5" rx="1"/><rect x="12" y="6" width="5" height="5" rx="1"/><rect x="0" y="12" width="5" height="5" rx="1"/><rect x="6" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg>Jad Almajnouni</a>
-  <div class="bar-right"><nav class="nav" aria-label="Site"><a href="index.html#projects" data-sec="projects">Projects</a><a href="index.html#background" data-sec="background">Experience</a><a class="nav-ext" href="https://github.com/jadalmajnouni">GitHub</a><span class="nav-ind" id="navInd"></span></nav>
-  <button class="life-btn" id="lifeBtn" type="button" aria-pressed="false" aria-label="Pause the background animation" title="Pause the background animation">Pause</button></div>
-</div><div class="read-prog" id="readProg"></div></header>
+<header class="wrap top">
+  <a class="name" href="index.html">Jad Almajnouni</a>
+  <nav aria-label="Site"><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="https://github.com/jadalmajnouni">GitHub</a><a href="https://www.linkedin.com/in/jad-almajnouni">LinkedIn</a></nav>
+</header>
 <noscript><p class="wrap noscript">The figures on this site are drawn with JavaScript. The text reads fine without it.</p></noscript>
 
-<main id="main" class="wrap article-body" data-life="article">
-  <header class="article-head intro has-scene">
+<main id="main" class="wrap">
+  <header class="article-head">
     <div class="head-title">
-    <div class="eyebrow">Simulation · Independent project, 2026</div>
+    <div class="eyebrow">Simulation, independent project, 2026</div>
     <h1>Why most HIV exposures never become infections</h1>
     </div>
     <div class="head-text">
-    <div class="byline"><span>Solo project</span><span><a href="https://github.com/jadalmajnouni/stochastic-viral-dynamics">Code on GitHub</a></span><span>Python · Gillespie, SDEs</span></div>
+    <div class="byline"><span>Solo project</span><span><a href="https://github.com/jadalmajnouni/stochastic-viral-dynamics">Code on GitHub</a></span><span>Python, Gillespie simulation, SDEs</span></div>
     <p class="dek">A deterministic model says any virus with a reproduction number above one always takes off. Real infections start from a handful of virions, where chance decides. I simulated the first days of HIV infection to measure how often an exposure dies out, and how much a neutralizing antibody lowers the odds.</p>
     </div>
-    <div class="head-scene"><div class="scene-box" id="headScene" data-aria="Animated illustration of the model"></div><div class="cap">Each exposure starts with one virion. Cleared virions leave an ×; infected cells pass the eclipse phase (dashed), then release a burst. About 15% of exposures take hold.</div></div>
   </header>
 
-  <section class="findings" aria-label="Key results">
-    <div class="finding"><div class="big">14.6%</div><div class="what">chance that a single virion reaching target cells starts an infection, even with R₀ = 8</div></div>
-    <div class="finding"><div class="big">18×</div><div class="what">lower per-virion risk with an antibody that blocks 85% of infection events</div></div>
-    <div class="finding"><div class="big">0.75 d</div><div class="what">earlier detection than the deterministic model predicts, among infections that take hold</div></div>
-  </section>
+  <ul class="findings">
+    <li>A single virion reaching target cells starts an infection only <b>14.6%</b> of the time, even with R₀ = 8.</li>
+    <li>An antibody that blocks 85% of infection events lowers the per-virion risk <b>18-fold</b>.</li>
+    <li>Infections that take hold become detectable <b>0.75 days earlier</b> than the deterministic model predicts.</li>
+  </ul>
 
   <figure class="fig" id="fig-sim">
-    <div class="fig-head"><div class="fig-title">Figure 1. Thirty simulated exposures</div><span class="label">Interactive · runs in your browser</span></div>
+    <div class="fig-head"><div class="fig-title">Figure 1. Thirty simulated exposures</div><span class="label">Interactive, runs in your browser</span></div>
     <div class="controls">
       <div class="control"><label for="v0">Virions reaching target cells <output id="v0Out"></output></label><input id="v0" type="range" min="0" max="2" step="0.05" value="0"></div>
       <div class="control"><label for="phi">Antibody neutralization <output id="phiOut"></output></label><input id="phi" type="range" min="0" max="95" step="5" value="0"></div>
@@ -124,17 +120,13 @@ target cells  ∅ → T,  T → ∅      rate λ,  d_T·T</div>
   </article>
   <nav class="next"><a href="index.html">All projects</a><a href="striker.html">Next: the syringe striker</a></nav>
 </main>
-<footer class="wrap foot"><span>Jad Almajnouni · <span class="mono">jad.almajnouni@duke.edu</span></span><span>Background: Conway's Game of Life <span class="life-stat mono" id="lifeStat"></span><br>Move the cursor to stir it, click empty space to seed it.</span><span><a href="https://www.linkedin.com/in/jad-almajnouni">LinkedIn</a> · <a href="https://github.com/jadalmajnouni">GitHub</a></span></footer>
+<footer class="wrap foot"><span>Jad Almajnouni, <a href="mailto:jad.almajnouni@duke.edu">jad.almajnouni@duke.edu</a></span><span>Last updated December 2026</span></footer>
 
 <script src="assets/charts.js"></script>
-<script src="assets/scenes.js"></script>
-<script src="assets/life.js"></script>
-<script src="assets/site.js"></script>
 <script>
 (async function () {
   const { line, css } = Charts;
   const D = await (await fetch("data/viral.json")).json();
-  Scenes.mount(document.getElementById("headScene"), "virus", D);
   const P = D.params;
   const sup = (e) => "10" + String(e).split("").map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("");
   const pct = (v, d = 1) => (v * 100).toFixed(d) + "%";

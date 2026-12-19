@@ -3,7 +3,7 @@
 Source for my personal site: project write-ups with interactive figures, built from plain HTML, CSS and a small SVG chart library.
 
 - `src/` page sources (`{{HEAD}}`, `{{BAR}}`, `{{FOOT}}` are filled from the `_*.html` partials)
-- `assets/` stylesheet, chart helpers, Game of Life background, page motion
+- `assets/` stylesheet, chart helpers, fonts, project images
 - `data/` figure data exported by the project repos
 
 Build with `python build.py`. It writes the pages to the repo root, where GitHub Pages serves them at https://jadalmajnouni.github.io. Fonts are served from `assets/fonts` under the SIL Open Font License.

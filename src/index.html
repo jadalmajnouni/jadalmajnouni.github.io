@@ -13,136 +13,85 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jad Almajnouni","url":"https://jadalmajnouni.github.io/","sameAs":["https://www.linkedin.com/in/jad-almajnouni","https://github.com/jadalmajnouni"],"affiliation":{"@type":"CollegeOrUniversity","name":"Duke University"},"description":"Biomedical engineering and computer science at Duke. I like building things, in hardware and in software: medical devices, image analysis and simulations."}</script>
 <style>
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  .hero { padding-block: clamp(56px, 12vh, 120px) 56px; max-width: 640px; }
-  @media (max-width: 600px) { .hero { padding-top: 40px; } }
-  .hero h1 { font-size: clamp(2.8rem, 8.4vw, 5.6rem); font-stretch: 122%; margin-top: 18px; }
-  .hero .lead { font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.45; margin-top: 26px; max-width: 34ch; color: var(--ink); }
-  .hero .sub { color: var(--ink-2); margin-top: 18px; max-width: 56ch; }
-  .hero a.u { color: inherit; text-decoration: none; border-bottom: 1px solid var(--ink-3); padding-bottom: 1px; transition: border-color 150ms, color 150ms; }
-  .hero a.u:hover { border-color: var(--accent); color: var(--accent); }
-  .links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-family: var(--font-display); font-size: 0.92rem; margin-top: 30px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding-inline: 15px; border-radius: 9px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 85%, transparent); color: var(--ink); text-decoration: none; transition: transform 140ms var(--ease-out), border-color 150ms, background-color 150ms; }
-  .btn:hover { border-color: var(--ink-3); text-decoration: none; }
-  .btn:active { transform: scale(0.97); }
-  .btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .btn .arr { transition: transform 200ms var(--ease-out); }
-  .btn:hover .arr { transform: translateX(3px); }
-  .swap { display: inline-grid; } .swap > span { grid-area: 1 / 1; transition: opacity 200ms ease, transform 200ms var(--ease-out); }
-  .swap > span + span { opacity: 0; transform: translateY(6px); }
-  #copyEmail[data-state="copied"] .swap > span:first-child, #copyEmail[data-state="selected"] .swap > span:first-child { opacity: 0; transform: translateY(-6px); }
-  #copyEmail[data-state="copied"] .swap > .ok-copied, #copyEmail[data-state="selected"] .swap > .ok-selected { opacity: 1; transform: none; }
-  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 14px; margin-top: 56px; }
-  .sec-head h2 { margin: 0; }
-  .plate { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; padding: 28px 20px; margin-inline: -20px; border-radius: 14px; text-decoration: none; color: inherit; }
-  .plate + .plate { margin-top: 4px; }
-  .plate::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0; transition: opacity 250ms; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 9%, transparent), transparent 65%), color-mix(in srgb, var(--paper) 70%, transparent); box-shadow: inset 0 0 0 1px var(--rule); }
-  .plate:hover::before, .plate:focus-visible::before { opacity: 1; }
-  .plate .thumb { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 12px 6px; min-width: 0; transition: border-color 200ms, transform 300ms var(--ease-out); }
-  .plate:hover .thumb { border-color: var(--ink-3); transform: translateY(-2px); }
-  .plate .thumb.photo { padding: 8px 8px 6px; }
-  .plate .thumb.photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 62%; border-radius: 6px; }
-  .plate .thumb .t { font-family: var(--font-display); font-size: 0.74rem; line-height: 1.4; color: var(--ink-3); margin: 6px 4px 4px; }
-  .plate h3 { font-size: 1.35rem; font-stretch: 108%; margin: 6px 0 10px; line-height: 1.2; }
-  .plate p { color: var(--ink-2); margin-bottom: 12px; }
-  .plate .meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--font-display); font-size: 0.82rem; color: var(--ink-3); align-items: center; }
-  .plate .meta b { color: var(--ink-2); font-weight: 600; }
-  .plate .go { color: var(--accent); font-weight: 600; display: inline-flex; gap: 6px; }
-  .plate .go .arr { transition: transform 220ms var(--ease-out); }
-  .plate:hover .go .arr { transform: translateX(4px); }
-  .plate .text { min-width: 0; }
-  @media (max-width: 760px) { .plate { grid-template-columns: 1fr; gap: 18px; padding: 22px 12px; margin-inline: -12px; } }
-  .xp { position: relative; margin-top: 18px; }
-  .xp .rail, .xp .rail-fill { position: absolute; left: 176px; top: 18px; bottom: 22px; width: 1px; }
-  .xp .rail { background: var(--rule); }
-  .xp .rail-fill { background: var(--accent); transform-origin: 0 0; transform: scaleY(0); }
-  .xp-row { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 56px; padding-block: 18px 22px; }
-  .xp-row::after { content: ""; position: absolute; left: 171px; top: 22px; width: 11px; height: 11px; border-radius: 2px; background: var(--bg); border: 1px solid var(--ink-3); transition: background-color 250ms, border-color 250ms, transform 300ms var(--ease-out); }
-  .xp-row.reached::after { background: var(--accent); border-color: var(--accent); transform: scale(1.1); }
-  .xp-row .when { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-3); padding-top: 4px; text-align: right; transition: color 250ms; }
-  .xp-row.reached .when { color: var(--ink); }
-  .xp-row h3 { margin: 0; font-size: 1.08rem; }
-  .xp-row .role { font-family: var(--font-display); font-size: 0.92rem; color: var(--ink-2); margin-top: 3px; }
-  .xp-row p { color: var(--ink-2); font-size: 1rem; margin: 8px 0 0; max-width: 62ch; }
-  .xp-row > div > p:first-child { margin-top: 0; }
-  @media (max-width: 640px) {
-    .xp .rail, .xp .rail-fill { left: 5px; }
-    .xp-row { grid-template-columns: 1fr; padding-left: 28px; gap: 4px; }
-    .xp-row::after { left: 0; }
-    .xp-row .when { text-align: left; }
-  }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hello { padding-top: 56px; }
+  .hello .lead { font-size: clamp(1.3rem, 3.6vw, 1.55rem); line-height: 1.35; font-weight: 500; letter-spacing: -0.005em; margin-bottom: 0.8em; }
+  @media (max-width: 600px) { .hello { padding-top: 36px; } }
+  section > h2 { margin-top: 2.6em; }
+  .proj { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px 26px; margin-top: 30px; align-items: start; }
+  .proj img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 3px; }
+  .proj img.plot { border: 1px solid var(--rule); }
+  .proj h3 { margin: -0.2em 0 0.35em; font-size: 1.1rem; }
+  .proj p { margin-bottom: 0.5em; }
+  .proj .meta { font-size: 0.9rem; color: var(--ink-3); margin: 0; }
+  @media (max-width: 560px) { .proj { grid-template-columns: 1fr; } .proj img { max-width: 240px; } .proj h3 { margin-top: 0.3em; } }
+  .cv { margin: 0; }
+  .cv > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 2px 26px; margin-top: 18px; }
+  .cv dt { color: var(--ink-3); font-size: 0.92rem; padding-top: 0.1em; font-variant-numeric: tabular-nums; }
+  .cv dd { margin: 0; }
+  .cv dd b { display: block; }
+  .cv dd p { color: var(--ink-2); margin: 0.3em 0 0; }
+  @media (max-width: 560px) { .cv > div { grid-template-columns: 1fr; } }
 </style>
 </head><body>
 {{BAR}}
-<main id="main" class="wrap" data-life="home">
-  <section class="hero intro">
-    <div class="eyebrow">Biomedical Engineering + Computer Science · Duke University</div>
-    <h1>Jad Almajnouni</h1>
+<main id="main" class="wrap">
+  <section class="hello">
+    <h1 class="vh">Jad Almajnouni</h1>
     <p class="lead">I like building things, in hardware and in software, mostly for problems in medicine.</p>
-    <p class="sub">At Duke I study Biomedical Engineering and Computer Science. What I enjoy most is taking a problem from a sketch to something that works and can be tested: designing parts in CAD and 3D printing them, writing image analysis and computer vision code in Python, and building simulations. I also do vaccine immunology research in the Tomaras Lab at the <a class="u" href="https://dhvi.duke.edu">Duke Human Vaccine Institute</a>. Earlier, I analyzed antibody responses in pancreatic cancer at the <a class="u" href="https://ragoninstitute.org">Ragon Institute</a> of Mass General Brigham, MIT, and Harvard, through MIT's Research Science Institute.</p>
-    <div class="links">
-      <a class="btn primary" href="#projects">See projects <span class="arr" aria-hidden="true">↓</span></a>
-      <a class="btn" href="https://www.linkedin.com/in/jad-almajnouni">LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
-      <a class="btn" href="https://github.com/jadalmajnouni">GitHub <span class="arr" aria-hidden="true">↗</span></a>
-      <button class="btn" type="button" id="copyEmail" data-email="jad.almajnouni@duke.edu"><span class="mono" id="emailText">jad.almajnouni@duke.edu</span><span class="swap" aria-live="polite"><span>Copy</span><span class="ok-copied">Copied</span><span class="ok-selected">Selected</span></span></button>
-    </div>
+    <p>I study Biomedical Engineering and Computer Science at Duke. What I enjoy most is taking a problem from a sketch to something that works and can be tested: designing parts in CAD and 3D printing them, writing image analysis and computer vision code in Python, and building simulations.</p>
+    <p>I also do vaccine immunology research in the Tomaras Lab at the <a href="https://dhvi.duke.edu">Duke Human Vaccine Institute</a>. Before Duke, I analyzed antibody responses in pancreatic cancer at the <a href="https://ragoninstitute.org">Ragon Institute</a> of Mass General Brigham, MIT, and Harvard, through MIT's Research Science Institute.</p>
+    <p>You can reach me at <a href="mailto:jad.almajnouni@duke.edu">jad.almajnouni@duke.edu</a> or on <a href="https://www.linkedin.com/in/jad-almajnouni">LinkedIn</a>. My code is on <a href="https://github.com/jadalmajnouni">GitHub</a>.</p>
   </section>
 
   <section id="projects">
-    <div class="sec-head"><h2>Projects</h2><span class="label">Things I have built</span></div>
+    <h2>Projects</h2>
 
-    <a class="plate" href="striker.html">
-      <div class="thumb photo"><img src="assets/projects/striker/prototype-printed.jpg" alt="A hand holding a 3D-printed green sleeve with an orange hinged arm and a syringe seated in it" width="900" height="1374" loading="lazy"><div class="t">The first printed prototype. One press of the lever gives the syringe one tap.</div></div>
-      <div class="text">
-        <div class="eyebrow">01 · Engineering design</div>
-        <h3>A spring-loaded striker that clears air bubbles from syringes</h3>
+    <article class="proj">
+      <a href="striker.html" tabindex="-1" aria-hidden="true"><img src="assets/projects/striker/prototype-printed.jpg" alt="" width="900" height="1374" style="object-position:50% 62%"></a>
+      <div>
+        <h3><a href="striker.html">A spring-loaded striker that clears air bubbles from syringes</a></h3>
         <p>A handheld device for a Duke Neurosurgery client that replaces flicking a syringe by hand with the same tap on every press. Across three operators it cleared bubbles in 41 of 42 trials, where hand flicking failed for all three. A small computer vision tool measures the leftover air from a phone photo.</p>
-        <div class="meta"><span><b>Methods</b> Pugh matrices, CAD and 3D printing, structured testing, OpenCV</span><span class="go">Read the write-up <span class="arr" aria-hidden="true">→</span></span></div>
+        <p class="meta">Engineering design class, Fall 2026. Team of five. CAD, 3D printing, structured testing, OpenCV.</p>
       </div>
-    </a>
+    </article>
 
-    <a class="plate" href="brainscan.html">
-      <div class="thumb photo"><img src="assets/projects/brainscan/result-scan-1.jpg" alt="A coronal MRI slice with a blue-tinted tumor. Two yellow lines across the tumor are labeled 40.1 mm and 42.3 mm." width="900" height="900" loading="lazy"><div class="t">The program's result for one sample scan: the tumor's width and height in millimeters.</div></div>
-      <div class="text">
-        <div class="eyebrow">02 · Image analysis</div>
-        <h3>Measuring a brain tumor from one MRI slice</h3>
-        <p>A Python program that works out which way an MRI slice is facing from two colored marker lines, finds the marked tumor, and uses the skull as a ruler to report the tumor's size in millimeters along the right anatomical axes. I wrote the orientation module. The write-up lets you step through the program on three sample scans.</p>
-        <div class="meta"><span><b>Methods</b> Python, NumPy, pixel thresholding, pytest</span><span class="go">Read the write-up <span class="arr" aria-hidden="true">→</span></span></div>
+    <article class="proj">
+      <a href="brainscan.html" tabindex="-1" aria-hidden="true"><img src="assets/projects/brainscan/result-scan-1.jpg" alt="" width="900" height="900" loading="lazy"></a>
+      <div>
+        <h3><a href="brainscan.html">Measuring a brain tumor from one MRI slice</a></h3>
+        <p>A Python program that works out which way an MRI slice is facing from two colored marker lines, finds the marked tumor, and uses the skull as a ruler to report the tumor's size in millimeters. I wrote the orientation module. The write-up lets you step through the program on three sample scans.</p>
+        <p class="meta">Computing for engineers class, Fall 2026. Team of three. Python, NumPy, Pillow, pytest.</p>
       </div>
-    </a>
+    </article>
 
-    <a class="plate" href="virus.html">
-      <div class="thumb"><div class="scene-box" id="t1" data-aria="Animated illustration of the model"></div><div class="t">Virions reach target cells one at a time. Most are cleared; occasionally a lineage takes hold.</div></div>
-      <div class="text">
-        <div class="eyebrow">03 · Simulation</div>
-        <h3>Why most HIV exposures never become infections</h3>
-        <p>Simulates the first days of HIV infection with exact Gillespie simulation and stochastic differential equations. Even with R₀ = 8, a single virion starts an infection only 14.6% of the time, and an antibody that blocks 85% of infection events cuts that risk 18-fold. Infections that do take hold reach detectable levels earlier than the deterministic model predicts.</p>
-        <div class="meta"><span><b>Methods</b> Gillespie SSA, chemical Langevin SDE (Euler–Maruyama), branching processes</span><span class="go">Read the write-up <span class="arr" aria-hidden="true">→</span></span></div>
+    <article class="proj">
+      <a href="virus.html" tabindex="-1" aria-hidden="true"><img class="plot" src="assets/projects/virus/exposures.png" alt="" width="760" height="760" loading="lazy"></a>
+      <div>
+        <h3><a href="virus.html">Why most HIV exposures never become infections</a></h3>
+        <p>A simulation of the first days of HIV infection. Even with R₀ = 8, a single virion starts an infection only 14.6% of the time, and an antibody that blocks 85% of infection events cuts that risk 18-fold. Infections that do take hold reach detectable levels earlier than the deterministic model predicts.</p>
+        <p class="meta">Independent project, 2026. Python, Gillespie simulation, stochastic differential equations.</p>
       </div>
-    </a>
+    </article>
   </section>
 
-  <section id="background">
-    <div class="sec-head"><h2>Experience</h2><span class="label">Research, education, honors</span></div>
-    <div class="xp"><div class="rail"></div><div class="rail-fill"></div>
-      <div class="xp-row"><div class="when num">Oct 2026 – now</div><div><h3>Tomaras Lab, Duke Human Vaccine Institute</h3><div class="role">Undergraduate Student Researcher</div><p>Research in the lab of Dr. Georgia Tomaras at the Duke Human Vaccine Institute and the Duke Center for Human Systems Immunology, which studies the mechanisms of protective immune responses.</p></div></div>
-      <div class="xp-row"><div class="when num">2026 – 2030</div><div><h3>Duke University, Pratt School of Engineering</h3><div class="role">B.S.E. in Biomedical Engineering, second major in Computer Science</div></div></div>
-      <div class="xp-row"><div class="when num">Jun – Aug 2025</div><div><h3>Ragon Institute of Mass General Brigham, MIT, and Harvard</h3><div class="role">Research Intern, through MIT's Research Science Institute</div><p>Immunology research on pancreatic cancer. Analyzed antibody responses with systems serology and presented the findings at the RSI symposium at MIT.</p></div></div>
-      <div class="xp-row"><div class="when">Honors</div><div><h3>KAUST Gifted Student Program (KGSP) Scholar</h3><div class="role">2026 – present</div><h3 style="margin-top:14px">Research Science Institute (RSI) Scholar</h3><div class="role">2025 · one of 36 international students selected</div></div></div>
-      <div class="xp-row"><div class="when">Tools</div><div><p>CAD and 3D printing, structured testing. Python (NumPy, OpenCV, Pillow, SciPy, pytest), R, JavaScript for interactive figures. Image analysis, stochastic simulation (Gillespie, Euler–Maruyama SDEs), systems serology data analysis.</p></div></div>
-    </div>
+  <section id="experience">
+    <h2>Experience</h2>
+    <dl class="cv">
+      <div><dt>Oct 2026 to now</dt><dd><b>Tomaras Lab, Duke Human Vaccine Institute</b>Undergraduate student researcher<p>Research in the lab of Dr. Georgia Tomaras at the Duke Human Vaccine Institute and the Duke Center for Human Systems Immunology, which studies the mechanisms of protective immune responses.</p></dd></div>
+      <div><dt>2026 to 2030</dt><dd><b>Duke University, Pratt School of Engineering</b>B.S.E. in Biomedical Engineering, second major in Computer Science</dd></div>
+      <div><dt>Jun to Aug 2025</dt><dd><b>Ragon Institute of Mass General Brigham, MIT, and Harvard</b>Research intern, through MIT's Research Science Institute<p>Immunology research on pancreatic cancer. Analyzed antibody responses with systems serology and presented the findings at the RSI symposium at MIT.</p></dd></div>
+    </dl>
+
+    <h2>Honors</h2>
+    <dl class="cv">
+      <div><dt>2026 to now</dt><dd><b>KAUST Gifted Student Program (KGSP) Scholar</b></dd></div>
+      <div><dt>2025</dt><dd><b>Research Science Institute (RSI) Scholar</b>One of 36 international students selected</dd></div>
+    </dl>
+
+    <h2>Tools</h2>
+    <p>CAD and 3D printing, structured testing. Python (NumPy, OpenCV, Pillow, SciPy, pytest), R, and JavaScript for interactive figures. Image analysis, stochastic simulation (Gillespie, Euler–Maruyama SDEs) and systems serology data analysis.</p>
   </section>
 </main>
 {{FOOT}}
-<script src="assets/charts.js"></script>
-<script src="assets/scenes.js"></script>
-<script src="assets/life.js"></script>
-<script src="assets/site.js"></script>
-<script>
-(async function () {
-  const V = await fetch("data/viral.json").then((r) => r.json());
-  Scenes.mount(document.getElementById("t1"), "virus", V);
-})();
-</script>
 </body></html>

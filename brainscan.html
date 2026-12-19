@@ -3,10 +3,9 @@
 <title>Brain Scan Measurement · Jad Almajnouni</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f3f5f4">
+<meta name="theme-color" content="#ffffff">
 <meta name="author" content="Jad Almajnouni">
 <link rel="stylesheet" href="assets/site.css">
 
@@ -22,77 +21,68 @@
 <meta property="og:image:height" content="1254">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-  .scan-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 14px; }
-  .scan-controls .lab { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-right: 8px; }
+  .scan-controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-bottom: 14px; }
+  .scan-controls .lab { font-size: 0.9rem; color: var(--ink-2); margin-right: 8px; }
   .scan-controls .grp { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 0; }
-  .scan-controls .seg { flex-wrap: wrap; }
   .scan-controls .seg button { white-space: nowrap; }
-  .scan-fig { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px 32px; align-items: start; }
-  .scan-stage { position: relative; background: #000; border-radius: 8px; overflow: hidden; aspect-ratio: 1 / 1; }
+  .scan-fig { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px 26px; align-items: start; }
+  .scan-stage { background: #000; overflow: hidden; aspect-ratio: 1 / 1; }
   .scan-stage canvas { display: block; width: 100%; height: 100%; }
-  .scan-panel { font-family: var(--font-display); min-width: 0; }
-  .scan-panel .n { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
-  .scan-panel h3 { font-size: 1.15rem; margin: 4px 0 8px; line-height: 1.25; }
-  .scan-panel p { font-size: 0.92rem; line-height: 1.5; color: var(--ink-2); margin: 0 0 14px; }
-  .scan-panel dl { margin: 0; border-top: 2px solid var(--ink); font-size: 0.88rem; }
-  .scan-panel dl div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .scan-panel { min-width: 0; }
+  .scan-panel .n { font-size: 0.88rem; color: var(--ink-3); }
+  .scan-panel h3 { font-size: 1.08rem; margin: 2px 0 8px; }
+  .scan-panel p { font-size: 0.93rem; line-height: 1.5; color: var(--ink-2); margin: 0 0 12px; }
+  .scan-panel dl { margin: 0; border-top: 1px solid var(--rule); font-size: 0.9rem; }
+  .scan-panel dl div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 6px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
   .scan-panel dt { color: var(--ink-2); }
-  .scan-panel dd { margin: 0; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
-  .scan-panel dt i, .scan-panel dd i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 7px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25); }
-  .scan-nav { display: flex; gap: 8px; margin-top: 16px; }
-  .scan-nav button { font: inherit; font-family: var(--font-display); font-size: 0.86rem; height: 36px; padding-inline: 14px; border-radius: 8px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; }
-  .scan-nav button:hover:not(:disabled) { border-color: var(--ink-3); }
-  .scan-nav button:disabled { color: var(--ink-3); cursor: default; opacity: 0.6; }
-  .scan-nav button.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  @media (max-width: 760px) { .scan-fig { grid-template-columns: 1fr; } }
+  .scan-panel dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .scan-panel dt i, .scan-panel dd i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25); }
+  .scan-nav { display: flex; gap: 8px; margin-top: 14px; }
+  .scan-nav button:disabled { color: var(--ink-3); border-color: var(--rule); cursor: default; }
+  @media (max-width: 640px) { .scan-fig { grid-template-columns: 1fr; } }
 
   table.planes td, table.planes th { vertical-align: middle; }
   table.planes svg { display: block; }
   table.planes td:first-child { width: 64px; }
-  table.planes b { font-weight: 650; color: var(--ink); }
-  table.results td:first-child { font-weight: 650; color: var(--ink); white-space: nowrap; }
+  table.results { font-size: 0.86rem; }
+  table.results th, table.results td { padding-right: 10px; }
+  table.results td.r, table.results th.r { white-space: nowrap; }
+  table.results td:first-child { font-weight: 600; white-space: nowrap; }
   table.results .no { color: var(--ink-3); }
   @media (max-width: 640px) {
     table.results, table.results tbody { display: block; width: 100%; min-width: 0; }
     table.results thead { display: none; }
     table.results tr { display: block; padding: 10px 0; border-top: 1px solid var(--rule); }
-    table.results tr:first-child { border-top: 2px solid var(--ink); }
     table.results td, table.results td.r { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; border: 0; text-align: right; white-space: normal; }
     table.results td::before { content: attr(data-label); color: var(--ink-2); font-weight: 400; text-align: left; flex: none; }
-    table.results td:first-child { font-size: 0.95rem; padding-bottom: 5px; }
-    table.results td:first-child::before { content: "Scan " attr(data-n); color: var(--ink); font-weight: 650; }
+    table.results td:first-child { padding-bottom: 5px; }
+    table.results td:first-child::before { content: "Scan " attr(data-n); color: var(--ink); font-weight: 600; }
     table.results td:first-child span { display: none; }
   }
 
-  .test-fig { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 28px; align-items: center; }
-  .px-grid { display: grid; grid-template-columns: repeat(5, 30px); grid-auto-rows: 30px; gap: 2px; padding: 8px; background: #0c0f0e; border-radius: 8px; }
-  .px-grid i { background: #1d2422; border-radius: 2px; }
+  .test-fig { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 26px; align-items: center; }
+  .px-grid { display: grid; grid-template-columns: repeat(5, 30px); grid-auto-rows: 30px; gap: 2px; padding: 8px; background: #111; }
+  .px-grid i { background: #262626; }
   .px-grid i.r { background: #ff0000; } .px-grid i.y { background: #ffff00; }
-  .test-fig pre { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.6; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .test-fig pre { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
   .test-fig pre .c { color: var(--ink-3); }
   @media (max-width: 560px) { .test-fig { grid-template-columns: 1fr; } .px-grid { justify-self: start; } }
 
   .report-fig .pages { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-  .report-fig .pages img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
-  .files { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; font-family: var(--font-display); font-size: 0.92rem; }
-  .files a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding-inline: 15px; border-radius: 9px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); text-decoration: none; transition: border-color 150ms; }
-  .files a:hover { border-color: var(--ink-3); }
-  .team { font-family: var(--font-display); font-size: 0.92rem; color: var(--ink-2); }
+  .report-fig .pages img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<canvas id="life" aria-hidden="true"></canvas>
-<header class="bar"><div class="wrap">
-  <a class="mark" href="index.html" aria-label="Jad Almajnouni, home"><svg class="glider" width="22" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect x="6" y="0" width="5" height="5" rx="1"/><rect x="12" y="6" width="5" height="5" rx="1"/><rect x="0" y="12" width="5" height="5" rx="1"/><rect x="6" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg>Jad Almajnouni</a>
-  <div class="bar-right"><nav class="nav" aria-label="Site"><a href="index.html#projects" data-sec="projects">Projects</a><a href="index.html#background" data-sec="background">Experience</a><a class="nav-ext" href="https://github.com/jadalmajnouni">GitHub</a><span class="nav-ind" id="navInd"></span></nav>
-  <button class="life-btn" id="lifeBtn" type="button" aria-pressed="false" aria-label="Pause the background animation" title="Pause the background animation">Pause</button></div>
-</div><div class="read-prog" id="readProg"></div></header>
+<header class="wrap top">
+  <a class="name" href="index.html">Jad Almajnouni</a>
+  <nav aria-label="Site"><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="https://github.com/jadalmajnouni">GitHub</a><a href="https://www.linkedin.com/in/jad-almajnouni">LinkedIn</a></nav>
+</header>
 <noscript><p class="wrap noscript">The figures on this site are drawn with JavaScript. The text reads fine without it.</p></noscript>
 
-<main id="main" class="wrap article-body" data-life="article">
-  <header class="article-head intro">
+<main id="main" class="wrap">
+  <header class="article-head">
     <div class="head-title">
-    <div class="eyebrow">Computing for engineers · EGR 105 · Duke University, Fall 2026</div>
+    <div class="eyebrow">Computing for engineers class (EGR 105), Duke University, Fall 2026</div>
     <h1>Measuring a brain tumor from one MRI slice</h1>
     </div>
     <div class="head-text">
@@ -101,14 +91,14 @@
     </div>
   </header>
 
-  <section class="findings" aria-label="Key results">
-    <div class="finding"><div class="big">3 planes</div><div class="what">coronal, transverse and sagittal slices told apart from two colored marker lines, at any rotation</div></div>
-    <div class="finding"><div class="big">42.3 × 40.1 mm</div><div class="what">height and width of the tumor in the first sample scan, measured with the skull as the ruler</div></div>
-    <div class="finding"><div class="big">17 tests</div><div class="what">on small hand-made images, covering each module and the command-line program</div></div>
-  </section>
+  <ul class="findings">
+    <li>Tells <b>coronal, transverse and sagittal</b> slices apart from two colored marker lines, at any rotation.</li>
+    <li>Measured the tumor in the first sample scan at <b>42.3 × 40.1 mm</b> (height by width), with the skull as the ruler.</li>
+    <li><b>17 tests</b> on small hand-made images cover each module and the command-line program.</li>
+  </ul>
 
   <figure class="fig" id="fig-scan">
-    <div class="fig-head"><div class="fig-title">Figure 1. What the program does to a scan, step by step</div><div class="fig-note mono" style="font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3)">Runs in your browser</div></div>
+    <div class="fig-head"><div class="fig-title">Figure 1. What the program does to a scan, step by step</div><span class="label">Runs in your browser</span></div>
     <div class="scan-controls">
       <div class="grp"><span class="lab">Scan</span><div class="seg" id="scanSeg" role="group" aria-label="Choose a sample scan"></div></div>
       <div class="grp"><span class="lab">Step</span><div class="seg" id="stepSeg" role="group" aria-label="Choose a step"></div></div>
@@ -194,7 +184,7 @@
   </article>
 
   <figure class="fig">
-    <div class="fig-head"><div class="fig-title">Figure 3. One of the orientation tests</div><div class="fig-note mono" style="font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3)">pytest</div></div>
+    <div class="fig-head"><div class="fig-title">Figure 3. One of the orientation tests</div><span class="label">pytest</span></div>
     <div class="test-fig">
       <div class="px-grid" role="img" aria-label="A five by five pixel test image. A yellow line runs up from the center and a red line runs right from the center.">
         <i></i><i></i><i class="y"></i><i></i><i></i>
@@ -226,18 +216,14 @@ assert determine_orientation(img) == {
 
     <h2>Team</h2>
     <p class="team">Mack Bybee wrote tumor detection, I wrote orientation detection and Clara Carpenter wrote skull detection. Joining the modules into one program was shared work. Thanks to the EGR 105 instructors and teaching assistants. The code is in a private course repository, so it is not linked here.</p>
-    <div class="files">
-      <a href="assets/projects/brainscan/sample-report.pdf">Sample report (PDF) <span aria-hidden="true">↓</span></a>
-    </div>
+    <p><a href="assets/projects/brainscan/sample-report.pdf">Sample report (PDF)</a></p>
   </article>
 
   <nav class="next"><a href="index.html">All projects</a><a href="virus.html">Next: early HIV infection</a></nav>
 </main>
-<footer class="wrap foot"><span>Jad Almajnouni · <span class="mono">jad.almajnouni@duke.edu</span></span><span>Background: Conway's Game of Life <span class="life-stat mono" id="lifeStat"></span><br>Move the cursor to stir it, click empty space to seed it.</span><span><a href="https://www.linkedin.com/in/jad-almajnouni">LinkedIn</a> · <a href="https://github.com/jadalmajnouni">GitHub</a></span></footer>
+<footer class="wrap foot"><span>Jad Almajnouni, <a href="mailto:jad.almajnouni@duke.edu">jad.almajnouni@duke.edu</a></span><span>Last updated December 2026</span></footer>
 
 <script src="assets/charts.js"></script>
-<script src="assets/life.js"></script>
-<script src="assets/site.js"></script>
 <script>
 (async function () {
   const D = await fetch("data/brainscan.json").then((r) => r.json());
@@ -292,11 +278,11 @@ assert determine_orientation(img) == {
       host.appendChild(b);
     });
   }
-  seg(document.getElementById("scanSeg"), scans.map((s) => s.id + " · " + s.plane), "scan");
+  seg(document.getElementById("scanSeg"), scans.map((s) => s.id + " (" + s.plane + ")"), "scan");
   seg(document.getElementById("stepSeg"), STEPS.map((t, i) => (i + 1) + " " + t), "step");
 
   function label(text, x, y, u, align) {
-    ctx.font = "600 " + 12 * u + "px 'JetBrains Mono', ui-monospace, monospace";
+    ctx.font = "600 " + 12 * u + "px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif";
     const w = ctx.measureText(text).width, padX = 6 * u, hgt = 20 * u;
     let x0 = align === "center" ? x - w / 2 - padX : align === "right" ? x - w - 2 * padX : x;
     x0 = Math.max(4 * u, Math.min(canvas.width - w - 2 * padX - 4 * u, x0));
@@ -414,7 +400,7 @@ assert determine_orientation(img) == {
       rows = s.tumor ? row(s.xLabel.replace(/ extent/, ""), s.xMm.toFixed(1) + " mm") + row(s.yLabel.replace(/ extent/, ""), s.yMm.toFixed(1) + " mm") + row("From", s.xPx + " × " + s.yPx + " px at " + s.mmPerPx.toFixed(3)) : row("Tumor", "None found") + row("Scale", s.mmPerPx.toFixed(3) + " mm per px");
     }
     panel.innerHTML = '<div class="n">Step ' + (step + 1) + " of 5</div><h3>" + title + "</h3><p>" + text + "</p><dl>" + rows + "</dl>"
-      + '<div class="scan-nav"><button type="button" id="prevStep"' + (step === 0 ? " disabled" : "") + '>Back</button><button type="button" class="primary" id="nextStep">' + (step === 4 ? "Next scan" : "Next step") + "</button></div>";
+      + '<div class="scan-nav"><button type="button" id="prevStep"' + (step === 0 ? " disabled" : "") + '>Back</button><button type="button" id="nextStep">' + (step === 4 ? "Next scan" : "Next step") + "</button></div>";
     document.getElementById("prevStep").addEventListener("click", () => { if (state.step > 0) { state.step--; render(); document.getElementById("prevStep").focus(); } });
     document.getElementById("nextStep").addEventListener("click", () => { if (state.step < 4) state.step++; else { state.scan = (state.scan + 1) % scans.length; state.step = 0; } render(); document.getElementById("nextStep").focus(); });
     canvas.setAttribute("aria-label", "Scan " + s.id + ", " + s.plane.toLowerCase() + " slice. " + title + ". " + text);

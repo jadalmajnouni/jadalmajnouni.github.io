@@ -13,27 +13,26 @@
 <meta name="twitter:card" content="summary_large_image">
 </head><body>
 {{BAR}}
-<main id="main" class="wrap article-body" data-life="article">
-  <header class="article-head intro has-scene">
+<main id="main" class="wrap">
+  <header class="article-head">
     <div class="head-title">
-    <div class="eyebrow">Simulation · Independent project, 2026</div>
+    <div class="eyebrow">Simulation, independent project, 2026</div>
     <h1>Why most HIV exposures never become infections</h1>
     </div>
     <div class="head-text">
-    <div class="byline"><span>Solo project</span><span><a href="https://github.com/jadalmajnouni/stochastic-viral-dynamics">Code on GitHub</a></span><span>Python · Gillespie, SDEs</span></div>
+    <div class="byline"><span>Solo project</span><span><a href="https://github.com/jadalmajnouni/stochastic-viral-dynamics">Code on GitHub</a></span><span>Python, Gillespie simulation, SDEs</span></div>
     <p class="dek">A deterministic model says any virus with a reproduction number above one always takes off. Real infections start from a handful of virions, where chance decides. I simulated the first days of HIV infection to measure how often an exposure dies out, and how much a neutralizing antibody lowers the odds.</p>
     </div>
-    <div class="head-scene"><div class="scene-box" id="headScene" data-aria="Animated illustration of the model"></div><div class="cap">Each exposure starts with one virion. Cleared virions leave an ×; infected cells pass the eclipse phase (dashed), then release a burst. About 15% of exposures take hold.</div></div>
   </header>
 
-  <section class="findings" aria-label="Key results">
-    <div class="finding"><div class="big">14.6%</div><div class="what">chance that a single virion reaching target cells starts an infection, even with R₀ = 8</div></div>
-    <div class="finding"><div class="big">18×</div><div class="what">lower per-virion risk with an antibody that blocks 85% of infection events</div></div>
-    <div class="finding"><div class="big">0.75 d</div><div class="what">earlier detection than the deterministic model predicts, among infections that take hold</div></div>
-  </section>
+  <ul class="findings">
+    <li>A single virion reaching target cells starts an infection only <b>14.6%</b> of the time, even with R₀ = 8.</li>
+    <li>An antibody that blocks 85% of infection events lowers the per-virion risk <b>18-fold</b>.</li>
+    <li>Infections that take hold become detectable <b>0.75 days earlier</b> than the deterministic model predicts.</li>
+  </ul>
 
   <figure class="fig" id="fig-sim">
-    <div class="fig-head"><div class="fig-title">Figure 1. Thirty simulated exposures</div><span class="label">Interactive · runs in your browser</span></div>
+    <div class="fig-head"><div class="fig-title">Figure 1. Thirty simulated exposures</div><span class="label">Interactive, runs in your browser</span></div>
     <div class="controls">
       <div class="control"><label for="v0">Virions reaching target cells <output id="v0Out"></output></label><input id="v0" type="range" min="0" max="2" step="0.05" value="0"></div>
       <div class="control"><label for="phi">Antibody neutralization <output id="phiOut"></output></label><input id="phi" type="range" min="0" max="95" step="5" value="0"></div>
@@ -108,14 +107,10 @@ target cells  ∅ → T,  T → ∅      rate λ,  d_T·T</div>
 </main>
 {{FOOT}}
 <script src="assets/charts.js"></script>
-<script src="assets/scenes.js"></script>
-<script src="assets/life.js"></script>
-<script src="assets/site.js"></script>
 <script>
 (async function () {
   const { line, css } = Charts;
   const D = await (await fetch("data/viral.json")).json();
-  Scenes.mount(document.getElementById("headScene"), "virus", D);
   const P = D.params;
   const sup = (e) => "10" + String(e).split("").map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("");
   const pct = (v, d = 1) => (v * 100).toFixed(d) + "%";
