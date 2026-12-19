@@ -10,8 +10,12 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const fine = matchMedia("(pointer: fine)").matches;
 
-  const INK = "28,28,28", NEW = "26,83,166";   // cell color, and the color of a newborn cell
+  let INK = "28,28,28", NEW = "26,83,166";     // cell color, and the color of a newborn cell (read from the stylesheet)
   const INK_A = 0.085, NEW_A = 0.22;            // strongest opacity of each
+  function readColors() {
+    const cs = getComputedStyle(document.documentElement);
+    INK = cs.getPropertyValue("--life-ink").trim() || INK; NEW = cs.getPropertyValue("--life-new").trim() || NEW;
+  }
   const STEP_MS = 190;                          // one generation
   const PATTERNS = [
     [".##", "##.", ".#."],                      // R-pentomino
@@ -131,7 +135,7 @@
   const loop = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
   function start() {
-    build();
+    readColors(); build();
     if (reduce.matches) running = false;
     draw(); sync(); lastT = performance.now(); loop();
   }
@@ -155,6 +159,7 @@
     const c = Math.floor(e.clientX / CELL), r = Math.floor(y / CELL);
     for (let k = 0; k < 3; k++) set(c + Math.round((rnd() - 0.5) * 3), r + Math.round((rnd() - 0.5) * 3));
   }, { passive: true });
+  new MutationObserver(() => { readColors(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   if (btn) btn.addEventListener("click", () => {
     running = !running;
     try { localStorage.setItem("lifePaused", running ? "0" : "1"); } catch (e) {}

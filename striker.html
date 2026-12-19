@@ -3,11 +3,11 @@
 <title>Syringe Bubble Striker · Jad Almajnouni</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preload" href="assets/fonts/source-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/source-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
 <meta name="author" content="Jad Almajnouni">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <link rel="stylesheet" href="assets/site.css">
 
 <meta name="description" content="A handheld spring-loaded striker that removes air bubbles from syringes before endovascular injection, designed and tested for a Duke Neurosurgery client in EGR 101L.">
@@ -23,12 +23,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
   .model-fig { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px 28px; align-items: center; }
-  .model-stage { aspect-ratio: 4 / 5; max-height: 520px; width: 100%; background: #f3f3f3; border-radius: 3px; overflow: hidden; }
+  .model-stage { aspect-ratio: 4 / 5; max-height: 520px; width: 100%; background: var(--stage); border-radius: 3px; overflow: hidden; }
   .model-stage model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
   .parts { list-style: none; margin: 0; padding: 0; font-size: 0.92rem; line-height: 1.45; color: var(--ink-2); }
   .parts li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 10px; padding: 8px 0; }
   .parts i { width: 12px; height: 12px; margin-top: 5px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15); }
   .parts b { color: var(--ink); display: block; }
+  [data-theme="dark"] .parts i { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4); }
   .steps { margin: 16px 0 0; padding-left: 1.3em; font-size: 0.95rem; }
   .steps li { margin-bottom: 0.2em; }
   @media (max-width: 640px) { .model-fig { grid-template-columns: 1fr; } .model-stage { aspect-ratio: 1 / 1; } }
@@ -73,6 +74,7 @@
 <header class="wrap top">
   <a class="name" href="index.html">Jad Almajnouni</a>
   <nav aria-label="Site"><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="https://github.com/jadalmajnouni">GitHub</a><a href="https://www.linkedin.com/in/jad-almajnouni">LinkedIn</a></nav>
+  <button class="theme-btn" id="themeBtn" type="button" hidden><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span></span></button>
 </header>
 <noscript><p class="wrap noscript">The figures on this site are drawn with JavaScript. The text reads fine without it.</p></noscript>
 
@@ -344,6 +346,7 @@
   const draw = () => { drawA(); drawB(); drawS(); };
   draw();
   Charts.onResize(draw).observe(document.getElementById("phaseA"));
+  Charts.rerenderOnTheme(draw);
 })();
 </script>
 </body></html>

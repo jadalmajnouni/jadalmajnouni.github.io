@@ -3,11 +3,11 @@
 <title>Jad Almajnouni</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preload" href="assets/fonts/source-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/source-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
 <meta name="author" content="Jad Almajnouni">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <link rel="stylesheet" href="assets/site.css">
 
 <meta name="description" content="Jad Almajnouni: biomedical engineering and computer science at Duke. I like building things, in hardware and in software: medical devices, image analysis and simulations.">
@@ -25,15 +25,16 @@
 <style>
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .hello { padding-top: 56px; }
-  .hello .lead { font-family: var(--font-head); font-size: clamp(1.45rem, 4.4vw, 1.8rem); line-height: 1.28; font-weight: 500; letter-spacing: -0.008em; margin-bottom: 0.75em; text-wrap: balance; }
+  .hello .lead { font-size: clamp(1.45rem, 4.4vw, 1.8rem); line-height: 1.22; font-weight: 600; letter-spacing: -0.025em; margin-bottom: 0.8em; text-wrap: balance; }
   @media (max-width: 600px) { .hello { padding-top: 36px; } }
   section > h2 { margin-top: 2.6em; }
   .proj { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px 26px; margin-top: 30px; align-items: start; }
-  .proj > a { display: block; overflow: hidden; border-radius: 3px; background: #fff; }
+  .proj > a { display: block; overflow: hidden; border-radius: 3px; background: var(--bg); }
+  [data-theme="dark"] .proj img.plot { filter: invert(0.915) hue-rotate(180deg); }
   .proj > a:has(.plot) { border: 1px solid var(--rule); }
   .proj img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; transition: transform 500ms var(--ease); }
   .proj:hover img { transform: scale(1.04); }
-  .proj h3 { font-family: var(--font-head); margin: -0.15em 0 0.35em; font-size: 1.2rem; }
+  .proj h3 { margin: -0.15em 0 0.35em; font-size: 1.12rem; letter-spacing: -0.012em; }
   .proj p { margin-bottom: 0.5em; }
   .proj .meta { font-size: 0.9rem; color: var(--ink-3); margin: 0; }
   @media (max-width: 560px) { .proj { grid-template-columns: 1fr; } .proj > a { max-width: 240px; } .proj h3 { margin-top: 0.3em; } }
@@ -51,6 +52,7 @@
 <header class="wrap top">
   <a class="name" href="index.html">Jad Almajnouni</a>
   <nav aria-label="Site"><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="https://github.com/jadalmajnouni">GitHub</a><a href="https://www.linkedin.com/in/jad-almajnouni">LinkedIn</a></nav>
+  <button class="theme-btn" id="themeBtn" type="button" hidden><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span></span></button>
 </header>
 <noscript><p class="wrap noscript">The figures on this site are drawn with JavaScript. The text reads fine without it.</p></noscript>
 

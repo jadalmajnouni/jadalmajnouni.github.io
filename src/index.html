@@ -15,15 +15,16 @@
 <style>
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .hello { padding-top: 56px; }
-  .hello .lead { font-family: var(--font-head); font-size: clamp(1.45rem, 4.4vw, 1.8rem); line-height: 1.28; font-weight: 500; letter-spacing: -0.008em; margin-bottom: 0.75em; text-wrap: balance; }
+  .hello .lead { font-size: clamp(1.45rem, 4.4vw, 1.8rem); line-height: 1.22; font-weight: 600; letter-spacing: -0.025em; margin-bottom: 0.8em; text-wrap: balance; }
   @media (max-width: 600px) { .hello { padding-top: 36px; } }
   section > h2 { margin-top: 2.6em; }
   .proj { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px 26px; margin-top: 30px; align-items: start; }
-  .proj > a { display: block; overflow: hidden; border-radius: 3px; background: #fff; }
+  .proj > a { display: block; overflow: hidden; border-radius: 3px; background: var(--bg); }
+  [data-theme="dark"] .proj img.plot { filter: invert(0.915) hue-rotate(180deg); }
   .proj > a:has(.plot) { border: 1px solid var(--rule); }
   .proj img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; transition: transform 500ms var(--ease); }
   .proj:hover img { transform: scale(1.04); }
-  .proj h3 { font-family: var(--font-head); margin: -0.15em 0 0.35em; font-size: 1.2rem; }
+  .proj h3 { margin: -0.15em 0 0.35em; font-size: 1.12rem; letter-spacing: -0.012em; }
   .proj p { margin-bottom: 0.5em; }
   .proj .meta { font-size: 0.9rem; color: var(--ink-3); margin: 0; }
   @media (max-width: 560px) { .proj { grid-template-columns: 1fr; } .proj > a { max-width: 240px; } .proj h3 { margin-top: 0.3em; } }

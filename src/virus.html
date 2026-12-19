@@ -187,6 +187,7 @@ target cells  ∅ → T,  T → ∅      rate λ,  d_T·T</div>
   }
   simulate(); drawStatic();
   Charts.onResize(() => { drawSim(); drawStatic(); }).observe(document.getElementById("simChart"));
+  Charts.rerenderOnTheme(() => { drawSim(); drawStatic(); });
 })();
 </script>
 </body></html>
