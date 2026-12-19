@@ -218,6 +218,8 @@ main, .foot { position: relative; z-index: 1; }
 .head-scene .cap { font-family: var(--font-display); font-size: 0.78rem; color: var(--ink-3); margin-top: 8px; line-height: 1.4; }
 .article-head.has-scene { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 28px 48px; align-items: start; }
 .head-title { grid-column: 1 / -1; }
+.article-head:not(.has-scene) .head-text { margin-top: 26px; }
+.article-head:not(.has-scene) h1 { max-width: 24ch; }
 @media (max-width: 900px) { .article-head.has-scene { grid-template-columns: 1fr; } .head-scene { max-width: 460px; } }
 
 /* ---------- keyboard, anchors, no-script, print ---------- */

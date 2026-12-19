@@ -1,0 +1,356 @@
+<title>Syringe Bubble Striker · Jad Almajnouni</title>
+{{HEAD}}
+<meta name="description" content="A handheld spring-loaded striker that removes air bubbles from syringes before endovascular injection, designed and tested for a Duke Neurosurgery client in EGR 101L.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jad Almajnouni">
+<meta property="og:title" content="A spring-loaded striker that clears air bubbles from syringes">
+<meta property="og:description" content="A handheld device that gives the same tap on every press. It cleared bubbles in 41 of 42 trials across three operators, where hand flicking failed for all three.">
+<link rel="canonical" href="https://jadalmajnouni.github.io/striker.html">
+<meta property="og:url" content="https://jadalmajnouni.github.io/striker.html">
+<meta property="og:image" content="https://jadalmajnouni.github.io/assets/og/striker-2x.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  .model-fig { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px 36px; align-items: center; }
+  .model-stage { position: relative; aspect-ratio: 4 / 5; max-height: 560px; width: 100%; border-radius: 8px; background: radial-gradient(ellipse at 50% 38%, #ffffff 0%, #eef2f0 78%); overflow: hidden; }
+  .model-stage model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
+  .model-stage .hint { position: absolute; left: 12px; bottom: 10px; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); pointer-events: none; }
+  .parts { list-style: none; margin: 0; padding: 0; counter-reset: part; font-family: var(--font-display); font-size: 0.92rem; }
+  .parts li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-top: 1px solid var(--rule); line-height: 1.4; color: var(--ink-2); }
+  .parts li:first-child { border-top: 0; }
+  .parts i { width: 12px; height: 12px; border-radius: 3px; margin-top: 4px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
+  .parts b { color: var(--ink); font-weight: 650; display: block; }
+  .steps { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); font-family: var(--font-display); font-size: 0.88rem; line-height: 1.4; color: var(--ink-2); }
+  .steps li { counter-increment: step; padding: 12px 14px 4px 0; }
+  .steps li + li { padding-left: 14px; border-left: 1px solid var(--rule); }
+  .steps li::before { content: counter(step); display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); margin-bottom: 4px; }
+  .steps b { color: var(--ink); font-weight: 650; }
+  @media (max-width: 760px) { .model-fig { grid-template-columns: 1fr; } .model-stage { aspect-ratio: 1 / 1; } .steps { grid-template-columns: 1fr 1fr; } .steps li:nth-child(3) { padding-left: 0; border-left: 0; } .steps li:nth-child(n+3) { border-top: 1px solid var(--rule); } }
+
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .shot { margin: 0; min-width: 0; }
+  .shot .frame { aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; background: #e9edeb; border: 1px solid var(--rule); }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .shot .frame.contain { background: #fff; } .shot .frame.contain img { object-fit: contain; padding: 10px; }
+  .shot .n { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-top: 10px; }
+  .shot h4 { font-family: var(--font-display); font-weight: 650; font-size: 0.98rem; margin: 2px 0 4px; }
+  .shot p { font-family: var(--font-display); font-size: 0.86rem; line-height: 1.45; color: var(--ink-2); margin: 0; }
+  @media (max-width: 640px) { .shots { grid-template-columns: 1fr; } .shot { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 14px; align-items: start; } .shot .frame { grid-row: span 3; } .shot .n { margin-top: 0; } }
+
+  .funnel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 6px 0 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  .funnel div { padding: 14px 16px 16px 0; font-family: var(--font-display); font-size: 0.86rem; color: var(--ink-2); line-height: 1.35; }
+  .funnel div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
+  .funnel b { display: block; font-weight: 750; font-stretch: 112%; font-size: 1.9rem; line-height: 1; color: var(--ink); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+  .funnel div:last-child b { color: var(--accent); }
+  .side-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 20px 40px; align-items: start; max-width: var(--wide); }
+  .side-photo figure { margin: 0.4em 0 0; }
+  .side-photo img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); }
+  .side-photo figcaption { margin-top: 8px; }
+  @media (max-width: 760px) { .side-photo { grid-template-columns: 1fr; } .side-photo figure { max-width: 320px; } .funnel { grid-template-columns: 1fr 1fr; } .funnel div:nth-child(3) { padding-left: 0; border-left: 0; } .funnel div:nth-child(n+3) { border-top: 1px solid var(--rule); } }
+
+  table.crit td, table.crit th { vertical-align: top; }
+  table.crit td:first-child { font-weight: 650; color: var(--ink); white-space: nowrap; }
+  table.crit small { display: block; font-weight: 400; color: var(--ink-3); font-size: 0.78rem; }
+  .pill { display: inline-block; font-size: 0.74rem; font-weight: 650; padding: 2px 9px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+  .pill.met { color: var(--ok); } .pill.pending { color: var(--warn); }
+  @media (max-width: 640px) {
+    table.crit, table.crit tbody { display: block; width: 100%; min-width: 0; }
+    table.crit thead { display: none; }
+    table.crit tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; padding: 14px 0; border-top: 1px solid var(--rule); }
+    table.crit tr:first-child { border-top: 2px solid var(--ink); }
+    table.crit td { display: block; padding: 0; border: 0; }
+    table.crit td:nth-child(1) { grid-column: 1; grid-row: 1; white-space: normal; }
+    table.crit td:nth-child(4) { grid-column: 2; grid-row: 1; }
+    table.crit td:nth-child(2), table.crit td:nth-child(3) { grid-column: 1 / -1; }
+    table.crit td[data-label]::before { content: attr(data-label); display: block; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 1px; }
+  }
+  .two-charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin: 36px 0; }
+  .two-charts figure.fig { margin: 0; }
+  @media (max-width: 860px) { .two-charts { grid-template-columns: 1fr; } }
+  .cv-fig img, .poster-fig img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .poster-fig a.frame { display: block; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .files { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; font-family: var(--font-display); font-size: 0.92rem; }
+  .files a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding-inline: 15px; border-radius: 9px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); text-decoration: none; transition: border-color 150ms; }
+  .files a:hover { border-color: var(--ink-3); }
+  .team { font-family: var(--font-display); font-size: 0.92rem; color: var(--ink-2); }
+</style>
+</head><body>
+{{BAR}}
+<main id="main" class="wrap article-body" data-life="article">
+  <header class="article-head intro">
+    <div class="head-title">
+    <div class="eyebrow">Engineering design · EGR 101L · Duke University, Fall 2026</div>
+    <h1>A spring-loaded striker that clears air bubbles from syringes</h1>
+    </div>
+    <div class="head-text">
+    <div class="byline"><span>Team of five</span><span>Client: Dr. Sam Spellicy, Duke Neurosurgery</span><span><a href="assets/projects/striker/team-bubbles-poster.pdf">Poster (PDF)</a></span><span><a href="https://github.com/AravKaul20/bubble-counter-cv">Measurement code</a></span></div>
+    <p class="dek">Before an angiogram, staff flick each syringe by hand to knock air bubbles loose, and how well that works depends on who is flicking. Our team built a handheld device that gives the syringe the same tap on every press of a trigger, then tested it head to head against flicking.</p>
+    </div>
+  </header>
+
+  <section class="findings" aria-label="Key results">
+    <div class="finding"><div class="big">41 of 42</div><div class="what">trials cleared in four taps or fewer across three operators. Hand flicking failed the same test for all three.</div></div>
+    <div class="finding"><div class="big">1.6 → 4.2</div><div class="what">ease of use out of 5, flicking against the striker, rated by ten testers</div></div>
+    <div class="finding"><div class="big">500 uses</div><div class="what">with no loss of function, ten times the durability target</div></div>
+  </section>
+
+  <figure class="fig" id="fig-model">
+    <div class="fig-head"><div class="fig-title">Figure 1. The final design</div><span class="label">3D model · drag to rotate</span></div>
+    <div class="model-fig">
+      <div class="model-stage">
+        <model-viewer src="assets/projects/striker/striker.glb" poster="assets/projects/striker/final-cad.png" alt="3D model of the striker: a hexagonal sleeve holding a syringe upright, with a hinged arm, striker tip and trigger lever on one side" camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="18deg" interaction-prompt="none" camera-orbit="-35deg 72deg 105%" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 160deg auto" shadow-intensity="0.7" shadow-softness="1" exposure="1.05" environment-image="neutral" loading="eager" touch-action="pan-y" disable-zoom></model-viewer>
+        <span class="hint" aria-hidden="true">Drag to rotate</span>
+      </div>
+      <ul class="parts">
+        <li><i style="background:#80b4c8"></i><span><b>Syringe</b>A standard 10 mL Luer-lock syringe, unmodified. The device never touches the tip or the fluid path.</span></li>
+        <li><i style="background:#2f3836"></i><span><b>Hex sleeve and clamp tabs</b>Holds the barrel from the outside and carries the hinge for the arm.</span></li>
+        <li><i style="background:#0f6b57"></i><span><b>Slotted arm and trigger lever</b>The slots set the arm length and where the spring attaches. One press of the lever gives one tap.</span></li>
+        <li><i style="background:#eb6834"></i><span><b>Striker tip</b>Rounded and swappable, so tips of different bluntness could be tested.</span></li>
+      </ul>
+    </div>
+    <ol class="steps">
+      <li><b>Fill</b> the syringe as usual.</li>
+      <li><b>Seat</b> it tip up in the sleeve.</li>
+      <li><b>Press</b> the trigger. One press is one tap.</li>
+      <li><b>Purge.</b> The freed bubbles rise and leave with a push of the plunger.</li>
+    </ol>
+    <figcaption>Exported from the team's Onshape assembly. The final parts were printed at Duke Bluesmith in biomedical amber resin and biomedical elastic resin, both chosen because they are rated for an autoclave.</figcaption>
+  </figure>
+
+  <article class="prose">
+    <h2>The problem</h2>
+    <p>In an angiogram and other catheter procedures, saline and contrast are drawn into 10 and 20 mL syringes on the Mayo table and then injected into an artery. Filling a syringe pulls air in with the fluid. Some of it stays trapped as small bubbles that cling to the barrel wall and the plunger stopper, and they rise slowly through thick contrast.</p>
+    <p>Air injected into an artery can block blood flow and cause a stroke or cardiac ischemia (Gordy &amp; Rowell 2013; McCarthy et al. 2017). The standard of care is to flick the barrel and look. That depends on each person's technique, and small bubbles are easy to miss, especially in contrast (Levin et al. 1984).</p>
+    <p>Our client, Dr. Sam Spellicy of Duke Neurosurgery, asked for a sterile, reusable tool that removes those bubbles reliably without slowing the people who prepare the syringes. The client set the bar for "removed": no single bubble larger than 25 µL, and less than 250 µL of air in total per 10 mL of fluid.</p>
+  </article>
+
+  <div class="side-photo">
+    <article class="prose">
+      <h2>Choosing a concept</h2>
+      <p>We started wide and cut down in three passes. The team wrote 30 whole-solution ideas on cards, kept the nine strongest, and compared those against a baseline in two Pugh screening matrices. For each criterion, teammates argued opposite sides before the group marked a concept as better, the same or worse.</p>
+      <div class="funnel" role="list">
+        <div role="listitem"><b>30</b>ideas on cards</div>
+        <div role="listitem"><b>9</b>screened against a baseline</div>
+        <div role="listitem"><b>5</b>scored with weights</div>
+        <div role="listitem"><b>1</b>built</div>
+      </div>
+      <p style="margin-top:1em">Five concepts went on to a weighted scoring matrix: the elastic striker, contained mechanical tapping, acoustic vibration, a centrifuge, and a vacuum with an air-permeable membrane. The striker was the only one rated 5 out of 5 for sterility: it was the only concept that could be autoclaved and kept in the sterile field on the Mayo table. That is what decided it.</p>
+    </article>
+    <figure>
+      <img src="assets/projects/striker/whiteboard-screening.jpg" alt="A whiteboard with a hand-drawn screening matrix comparing concepts against design objectives using plus, zero and minus marks" width="768" height="960" loading="lazy">
+      <figcaption>One of the two screening matrices, as drawn in the design lab.</figcaption>
+    </figure>
+  </div>
+
+  <figure class="fig">
+    <div class="fig-head"><div class="fig-title">Figure 2. Three prototypes</div></div>
+    <div class="shots">
+      <div class="shot">
+        <div class="frame"><img src="assets/projects/striker/prototype-lowfi.jpg" alt="A hand holding a rough prototype made of a taped tube, LEGO beams and a gear, with a syringe standing in it" width="480" height="1440" loading="lazy"></div>
+        <div class="n">Low fidelity</div><h4>PVC, LEGO, tape and a spring</h4>
+        <p>Proved that a sprung arm could knock bubbles loose. It could not hold the striker steady, so every tap landed somewhere different.</p>
+      </div>
+      <div class="shot">
+        <div class="frame"><img src="assets/projects/striker/prototype-printed.jpg" alt="A hand holding a 3D-printed green sleeve with an orange hinged arm and a syringe seated in it" width="900" height="1374" loading="lazy"></div>
+        <div class="n">Medium fidelity</div><h4>First printed version</h4>
+        <p>A hexagonal sleeve, a slotted arm and a trigger, 3D printed. This is the version that went through tuning, with swappable springs, tips, arm lengths and hinge positions.</p>
+      </div>
+      <div class="shot">
+        <div class="frame contain"><img src="assets/projects/striker/final-cad.png" alt="CAD rendering of the final striker with six numbered parts" width="936" height="1371" loading="lazy"></div>
+        <div class="n">Final</div><h4>The tuned design</h4>
+        <p>The settings that won in testing, built into one design and printed in autoclave-rated resin.</p>
+      </div>
+    </div>
+  </figure>
+
+  <article class="prose">
+    <h2>Testing</h2>
+    <p>Every test started the same way. We tapped a filled syringe on the table four or five times to make bubbles, seated it in the device, and counted trigger presses until no visible bubbles were left on the wall.</p>
+    <h3>Phase A: find the best setup</h3>
+    <p>The printed prototype let us change the spring, the striker tip, the arm length and the height of the hinge. Arm length and hinge height together decide where on the barrel the striker lands. We ran twelve setups three times each. Where the striker hits mattered more than anything else we changed: taps at the middle of the barrel cleared the syringe in 1.9 strikes on average, against 2.3 at the bottom and 2.9 at the top. The best single setup, a medium spring with a blunt tip hitting mid-barrel, averaged 1.3.</p>
+    <p>This went against our own prediction. We expected a hit near the top, closest to where the air collects, to work best. It was the slowest.</p>
+  </article>
+
+  <figure class="fig">
+    <div class="fig-head"><div class="fig-title">Figure 3. Every Phase A trial, grouped by where the striker hits</div><div class="legend"><span><i class="box" style="background:var(--s1);border-radius:50%"></i>One trial</span><span><i style="background:var(--ink);width:3px;height:14px"></i>Setup average</span></div></div>
+    <div class="chart" id="phaseA"></div>
+    <figcaption><b>Mid-barrel hits cleared the syringe fastest.</b> Each row is one setup, with its three trials as dots. No trial needed more than five strikes. With three trials per setup, differences of less than about one strike between single setups are within the noise; the gap between top and middle hits is the clear one.</figcaption>
+  </figure>
+
+  <article class="prose">
+    <h3>Phase B: compare against flicking</h3>
+    <p>The two best setups then went to three operators, two of them from outside the team, for seven trials each. A trial passed if the syringe was clear within four taps. Each operator also did seven trials of ordinary hand flicking, with each flick counted as a tap.</p>
+  </article>
+
+  <div class="two-charts">
+    <figure class="fig">
+      <div class="fig-head"><div class="fig-title">Figure 4. Trials passed, out of 21</div></div>
+      <div class="chart" id="phaseB"></div>
+      <figcaption><b>The striker passed 41 of 42 trials. Flicking failed for every operator.</b> A flicking run was stopped once more than two of its seven trials had failed, so its bar is an upper bound.</figcaption>
+    </figure>
+    <figure class="fig">
+      <div class="fig-head"><div class="fig-title">Figure 5. Ease of use, each of ten testers</div><div class="legend"><span><i class="box" style="background:var(--muted-mark);border-radius:50%"></i>Flicking</span><span><i class="box" style="background:var(--accent);border-radius:50%"></i>Striker</span></div></div>
+      <div class="chart" id="survey"></div>
+      <figcaption><b>Nine of ten rated the striker easier.</b> Averages were 1.6 for flicking and 4.2 for the striker on a five-point scale. Attaching and detaching the syringe averaged 4.0.</figcaption>
+    </figure>
+  </div>
+
+  <figure class="fig">
+    <div class="fig-head"><div class="fig-title">Table 1. Design criteria and results</div></div>
+    <div class="scroll"><table class="data crit">
+      <thead><tr><th>Criterion</th><th>Target</th><th>Result</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Bubble removal</td><td data-label="Target">No bubble over 25 µL; under 250 µL of air per 10 mL</td><td data-label="Result">All 36 Phase A trials cleared visible bubbles in five strikes or fewer, with none over 25 µL left</td><td><span class="pill met">Met</span></td></tr>
+        <tr><td>Consistency</td><td data-label="Target">At least 95% of trials pass across three or more operators, and better than flicking</td><td data-label="Result">41 of 42 passed (98%). Flicking failed for all three operators</td><td><span class="pill met">Met</span></td></tr>
+        <tr><td>Ease of use</td><td data-label="Target">At least 80% of ten or more users rate it easier than flicking</td><td data-label="Result">9 of 10 rated it easier (1.6 against 4.2 out of 5)</td><td><span class="pill met">Met</span></td></tr>
+        <tr><td>Syringe fit</td><td data-label="Target">No change to standard syringes; attach and detach rated 4 of 5 or better</td><td data-label="Result">The sleeve grips the barrel from outside only. Average rating 4.0</td><td><span class="pill met">Met</span></td></tr>
+        <tr><td>Durability</td><td data-label="Target">50 uses with no loss of function</td><td data-label="Result">No loss of function after 500 uses, with wear under 0.1%</td><td><span class="pill met">Met</span></td></tr>
+        <tr><td>Sterility</td><td data-label="Target">Autoclave-rated materials, and survives an autoclave run</td><td data-label="Result">Printed in autoclave-rated resins. The autoclave run itself has not been done</td><td><span class="pill pending">Pending</span></td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>Targets were agreed with the client before any prototype was built.</figcaption>
+  </figure>
+
+  <article class="prose">
+    <h2>Measuring bubbles with a camera</h2>
+    <p>The client's target is a volume in microliters, and "it looks clear" is not a measurement. So alongside the device we wrote a small computer vision tool that reads the air in a syringe from a phone photo.</p>
+    <p>The syringe stands in front of a white screen, so bubbles show up as dark rings. The program models the lighting along the barrel and removes it, finds the liquid surface, fills in each ring, and separates bubbles that touch. A liquid-filled barrel acts as a cylindrical lens and stretches everything sideways, so each bubble's width is corrected for that before its volume is computed as a spheroid. The result is checked against both limits and reported as pass, marginal or fail.</p>
+    <p>The part that took the most work was getting the tool to refuse bad photos. On a front-lit test photo, an early version returned anything from 5 µL to 156 µL depending only on its threshold settings. The current version checks each photo against a calibration shot and answers "invalid, retake" when the lighting or position is wrong, instead of guessing.</p>
+  </article>
+
+  <figure class="fig cv-fig">
+    <div class="fig-head"><div class="fig-title">Figure 6. From photo to verdict</div><span class="label">Python · OpenCV</span></div>
+    <img src="assets/projects/striker/cv-pipeline.png" alt="Diagram in three steps: a backlit photo where bubbles appear as dark rings, the same syringe with each bubble sized in microliters, and a verdict panel showing the largest bubble and total air against their limits" width="1320" height="1163" loading="lazy" style="max-width:720px;margin-inline:auto">
+    <figcaption>Each bubble is sized from the photo, and the largest bubble and the total air are compared with the client's limits. The code and its tests are in the <a href="https://github.com/AravKaul20/bubble-counter-cv">bubble-counter-cv repository</a>.</figcaption>
+  </figure>
+
+  <article class="prose">
+    <h2>What is still open</h2>
+    <ul>
+      <li><b>The autoclave run.</b> The materials are rated for steam sterilization, but the printed device has not yet been through an autoclave at Duke Medical Center. Until it has, the sterility requirement is not met.</li>
+      <li><b>Contrast and other sizes.</b> Testing was done without contrast, in 10 mL syringes. Contrast is thicker and bubbles rise through it more slowly, and the client also uses 20 mL syringes.</li>
+      <li><b>Who tested it.</b> The operators and survey respondents were engineering students and a teaching assistant, not the clinical staff who would use it.</li>
+      <li><b>Small samples.</b> Phase A had three trials per setup, and four of the sixteen planned setups were not run.</li>
+    </ul>
+
+    <h2>Team and files</h2>
+    <p class="team">Team Bubbles: David Ngo, Jad Almajnouni, Arav Kaul, Aroovee Nandakumar and Micah Doberne-Schor. Thanks to Dr. Sam Spellicy, Dr. Roarke Horstmeyer, Dr. Sonia Bansal, Karstan Bock, Duke Bluesmith and our EGR 101 test operators.</p>
+    <div class="files">
+      <a href="assets/projects/striker/team-bubbles-poster.pdf">Final poster (PDF) <span aria-hidden="true">↓</span></a>
+      <a href="https://github.com/AravKaul20/bubble-counter-cv">Measurement code on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+
+  <figure class="fig poster-fig">
+    <div class="fig-head"><div class="fig-title">The poster we presented</div></div>
+    <a class="frame" href="assets/projects/striker/team-bubbles-poster.pdf"><img src="assets/projects/striker/poster-preview.jpg" alt="The team's final poster, titled A Spring-Loaded Striker to Remove Air Bubbles from Endovascular Syringes" width="1440" height="1440" loading="lazy"></a>
+  </figure>
+
+  <article class="prose">
+    <h2>References</h2>
+    <ol class="refs">
+      <li>Gordy S, Rowell S. Vascular air embolism. <i>International Journal of Critical Illness and Injury Science</i>. 2013;3(1):73-76.</li>
+      <li>McCarthy CJ, Behravesh S, Naidu SG, Oklu R. Air embolism: diagnosis, clinical management and outcomes. <i>Diagnostics</i>. 2017;7(1):5.</li>
+      <li>Levin DC, Schapiro RM, Boxt LM, Dunham L, Harrington DP, Ergun DL. Digital subtraction angiography: principles and pitfalls of image improvement techniques. <i>American Journal of Roentgenology</i>. 1984;143(3):447-454.</li>
+      <li>Mamourian AC, Weglarz M, Dunn J, Cromwell LD, Saykin AJ. Injection of air bubbles during flushing of angiocatheters: an in vitro trial of conventional hardware and techniques. <i>American Journal of Neuroradiology</i>. 2001;22(4):709-712.</li>
+    </ol>
+  </article>
+
+  <nav class="next"><a href="index.html">All projects</a><a href="virus.html">Next: early HIV infection</a></nav>
+</main>
+{{FOOT}}
+
+<script src="assets/charts.js"></script>
+<script src="assets/life.js"></script>
+<script src="assets/site.js"></script>
+<script type="module" src="assets/vendor/model-viewer.min.js"></script>
+<script>
+(async function () {
+  const { el, txt, css, tipEl, tipRows, placeTip } = Charts;
+  const D = await fetch("data/striker.json").then((r) => r.json());
+  const mv = document.querySelector("model-viewer"), hint = document.querySelector(".model-stage .hint");
+  if (mv && hint) mv.addEventListener("camera-change", (e) => { if (e.detail.source === "user-interaction") hint.hidden = true; });
+  if (mv && matchMedia("(prefers-reduced-motion: reduce)").matches) mv.removeAttribute("auto-rotate");
+
+  /* Figure 3: one row per setup, three trial dots and the setup average, grouped by impact point. */
+  function drawA() {
+    const host = document.getElementById("phaseA"); host.replaceChildren();
+    const W = Math.max(320, host.clientWidth || 640), narrow = W < 560;
+    const groups = ["Middle", "Bottom", "Top"], rowH = 24, headH = 30, m = { l: narrow ? 132 : 250, r: 22, t: 4, b: 40 };
+    const rows = groups.map((g) => D.phaseA.filter((r) => r.impact === g).sort((a, b) => a.mean - b.mean));
+    const H = m.t + groups.length * headH + D.phaseA.length * rowH + m.b;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Strikes needed to clear the syringe in each Phase A trial. Middle-of-barrel hits averaged 1.9 strikes, bottom 2.3, top 2.9." }, host);
+    const sx = (v) => m.l + (v / 5) * (W - m.l - m.r), tip = tipEl(host);
+    const top = m.t, bottom = H - m.b;
+    for (let v = 0; v <= 5; v++) { el("line", { x1: sx(v), x2: sx(v), y1: top + 6, y2: bottom, class: "gridline" }, svg); txt(svg, sx(v), bottom + 16, String(v), { "text-anchor": "middle" }); }
+    txt(svg, (m.l + W - m.r) / 2, H - 4, "Strikes to clear (fewer is better)", { "text-anchor": "middle", fill: css("--ink-2") });
+    let y = top;
+    groups.forEach((g, gi) => {
+      y += headH;
+      txt(svg, 0, y - 9, `${g} of barrel`, { "font-weight": 650, "font-size": 12.5, fill: css("--ink") });
+      txt(svg, narrow ? m.l - 10 : 118, y - 9, `avg ${D.impactMeans[g].toFixed(1)}`, { "font-size": 11.5, fill: css("--ink-2"), "text-anchor": narrow ? "end" : "start" });
+      el("line", { x1: 0, x2: W - m.r, y1: y - 1, y2: y - 1, stroke: css("--rule") }, svg);
+      const gx = sx(D.impactMeans[g]), gh = rows[gi].length * rowH;
+      el("rect", { x: gx - 1, y: y + 2, width: 2, height: gh - 2, fill: css("--accent"), opacity: 0.35, class: "fade" }, svg);
+      rows[gi].forEach((r, i) => {
+        const cy = y + i * rowH + rowH / 2 + 1;
+        const label = narrow ? `${r.spring}, ${r.tip.toLowerCase()}` : `${r.spring} spring, ${r.tip.toLowerCase()} tip`;
+        txt(svg, m.l - 12, cy + 4, label, { "text-anchor": "end", fill: css("--ink-2"), "font-size": 11.5 });
+        const seen = {};
+        r.trials.forEach((v, k) => {
+          const n = seen[v] = (seen[v] || 0) + 1, same = r.trials.filter((t) => t === v).length;
+          const dx = (n - (same + 1) / 2) * 9;
+          el("circle", { cx: sx(v) + dx, cy, r: 4.2, fill: css("--s1"), stroke: css("--paper"), "stroke-width": 1.2, class: "pop", style: `--d:${(gi * 4 + i) * 45 + k * 30}ms` }, svg);
+        });
+        el("rect", { x: sx(r.mean) - 1.25, y: cy - 8, width: 2.5, height: 16, rx: 1, fill: css("--ink"), class: "fade" }, svg);
+        const hit = el("rect", { x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: "transparent" }, svg);
+        hit.addEventListener("pointermove", () => { tipRows(tip, `${r.spring} spring, ${r.tip.toLowerCase()} tip`, [{ color: css("--s1"), value: r.trials.join(", "), name: "strikes in each trial" }, { color: css("--ink"), value: r.mean.toFixed(1), name: "average" }]); const s = host.clientWidth / W; placeTip(tip, host, sx(r.mean) * s, (cy - 10) * s); });
+        hit.addEventListener("pointerleave", () => (tip.hidden = true));
+      });
+      y += gh;
+    });
+  }
+
+  /* Figure 4: trials passed out of 21, with the 95% target. */
+  function drawB() {
+    const host = document.getElementById("phaseB"); host.replaceChildren();
+    const W = Math.max(300, host.clientWidth || 460), rowH = 58, m = { l: 4, r: 62, t: 22, b: 34 }, arms = D.phaseB.arms;
+    const H = m.t + arms.length * rowH + m.b;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Trials passed out of 21: striker with hinge-down base 21, striker with hinge-up base 20, hand flicking at most 12." }, host);
+    const sx = (v) => m.l + (v / 21) * (W - m.l - m.r);
+    arms.forEach((a, i) => {
+      const y = m.t + i * rowH;
+      txt(svg, m.l, y + 12, a.name, { fill: css("--ink"), "font-size": 12.5, "font-weight": 600 });
+      el("rect", { x: m.l, y: y + 20, width: sx(21) - m.l, height: 18, rx: 3, fill: css("--rule"), opacity: 0.6 }, svg);
+      el("rect", { x: m.l, y: y + 20, width: sx(a.passed) - m.l, height: 18, rx: 3, fill: a.exact ? css("--accent") : css("--bad"), opacity: a.exact ? 1 : 0.75, class: "grow", style: `--d:${i * 120}ms` }, svg);
+      txt(svg, sx(21) + 8, y + 34, (a.exact ? "" : "≤ ") + a.passed + " / 21", { fill: css("--ink"), "font-weight": 650, "font-size": 12.5 });
+    });
+    const tx = sx(21 * D.phaseB.target);
+    el("line", { x1: tx, x2: tx, y1: m.t + 12, y2: H - m.b + 4, stroke: css("--ink"), "stroke-dasharray": "3 3" }, svg);
+    txt(svg, tx, H - m.b + 18, "95% target", { "text-anchor": "end", fill: css("--ink-2") });
+  }
+
+  /* Figure 5: one row per tester, flicking rating joined to striker rating. */
+  function drawS() {
+    const host = document.getElementById("survey"); host.replaceChildren();
+    const W = Math.max(300, host.clientWidth || 460), S = D.survey, rowH = 17, m = { l: 14, r: 14, t: 8, b: 38 };
+    const H = m.t + S.n * rowH + m.b;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Ease of use ratings from ten testers. Flicking averaged 1.6 out of 5 and the striker 4.2. Nine of ten rated the striker higher." }, host);
+    const sx = (v) => m.l + ((v - 1) / 4) * (W - m.l - m.r);
+    for (let v = 1; v <= 5; v++) { el("line", { x1: sx(v), x2: sx(v), y1: m.t, y2: H - m.b + 4, class: "gridline" }, svg); txt(svg, sx(v), H - m.b + 18, String(v), { "text-anchor": "middle" }); }
+    txt(svg, sx(1), H - 4, "Hard", { fill: css("--ink-2") }); txt(svg, sx(5), H - 4, "Easy", { "text-anchor": "end", fill: css("--ink-2") });
+    const order = S.flicking.map((f, i) => i).sort((a, b) => (S.striker[b] - S.flicking[b]) - (S.striker[a] - S.flicking[a]));
+    order.forEach((i, k) => {
+      const y = m.t + k * rowH + rowH / 2, a = S.flicking[i], b = S.striker[i];
+      if (a !== b) el("line", { x1: sx(a), x2: sx(b), y1: y, y2: y, stroke: css("--muted-mark"), "stroke-width": 2, class: "fade" }, svg);
+      el("circle", { cx: sx(a), cy: y, r: 4.5, fill: css("--muted-mark"), stroke: css("--paper"), "stroke-width": 1.2 }, svg);
+      el("circle", { cx: sx(b) + (a === b ? 7 : 0), cy: y, r: 4.5, fill: css("--accent"), stroke: css("--paper"), "stroke-width": 1.2, class: "pop", style: `--d:${k * 50}ms` }, svg);
+    });
+  }
+  const draw = () => { drawA(); drawB(); drawS(); };
+  draw();
+  Charts.onResize(draw).observe(document.getElementById("phaseA"));
+})();
+</script>
+</body></html>

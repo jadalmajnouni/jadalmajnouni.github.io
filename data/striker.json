@@ -1,0 +1,244 @@
+{
+ "source": "Team Bubbles test spreadsheets and final poster, EGR 101L, Duke University, Fall 2026",
+ "phaseA": [
+  {
+   "test": 1,
+   "spring": "Medium",
+   "tip": "Blunt",
+   "base": "Hinge up",
+   "striker": "Long",
+   "impact": "Top",
+   "trials": [
+    4,
+    2,
+    2
+   ],
+   "mean": 2.67
+  },
+  {
+   "test": 2,
+   "spring": "Short",
+   "tip": "Blunt",
+   "base": "Hinge up",
+   "striker": "Long",
+   "impact": "Top",
+   "trials": [
+    5,
+    4,
+    3
+   ],
+   "mean": 4.0
+  },
+  {
+   "test": 3,
+   "spring": "Medium",
+   "tip": "Superblunt",
+   "base": "Hinge up",
+   "striker": "Long",
+   "impact": "Top",
+   "trials": [
+    3,
+    3,
+    3
+   ],
+   "mean": 3.0
+  },
+  {
+   "test": 4,
+   "spring": "Short",
+   "tip": "Superblunt",
+   "base": "Hinge up",
+   "striker": "Long",
+   "impact": "Top",
+   "trials": [
+    2,
+    2,
+    2
+   ],
+   "mean": 2.0
+  },
+  {
+   "test": 9,
+   "spring": "Medium",
+   "tip": "Blunt",
+   "base": "Hinge down",
+   "striker": "Long",
+   "impact": "Middle",
+   "trials": [
+    1,
+    1,
+    2
+   ],
+   "mean": 1.33
+  },
+  {
+   "test": 10,
+   "spring": "Short",
+   "tip": "Blunt",
+   "base": "Hinge down",
+   "striker": "Long",
+   "impact": "Middle",
+   "trials": [
+    3,
+    2,
+    2
+   ],
+   "mean": 2.33
+  },
+  {
+   "test": 11,
+   "spring": "Medium",
+   "tip": "Superblunt",
+   "base": "Hinge down",
+   "striker": "Long",
+   "impact": "Middle",
+   "trials": [
+    2,
+    2,
+    2
+   ],
+   "mean": 2.0
+  },
+  {
+   "test": 12,
+   "spring": "Short",
+   "tip": "Superblunt",
+   "base": "Hinge down",
+   "striker": "Long",
+   "impact": "Middle",
+   "trials": [
+    2,
+    2,
+    2
+   ],
+   "mean": 2.0
+  },
+  {
+   "test": 13,
+   "spring": "Medium",
+   "tip": "Blunt",
+   "base": "Hinge down",
+   "striker": "Medium",
+   "impact": "Bottom",
+   "trials": [
+    2,
+    1,
+    2
+   ],
+   "mean": 1.67
+  },
+  {
+   "test": 14,
+   "spring": "Short",
+   "tip": "Blunt",
+   "base": "Hinge down",
+   "striker": "Medium",
+   "impact": "Bottom",
+   "trials": [
+    3,
+    2,
+    3
+   ],
+   "mean": 2.67
+  },
+  {
+   "test": 15,
+   "spring": "Medium",
+   "tip": "Superblunt",
+   "base": "Hinge down",
+   "striker": "Medium",
+   "impact": "Bottom",
+   "trials": [
+    3,
+    3,
+    2
+   ],
+   "mean": 2.67
+  },
+  {
+   "test": 16,
+   "spring": "Short",
+   "tip": "Superblunt",
+   "base": "Hinge down",
+   "striker": "Medium",
+   "impact": "Bottom",
+   "trials": [
+    2,
+    3,
+    2
+   ],
+   "mean": 2.33
+  }
+ ],
+ "impactMeans": {
+  "Top": 2.92,
+  "Middle": 1.92,
+  "Bottom": 2.33
+ },
+ "phaseB": {
+  "passRule": "clear in 4 taps or fewer",
+  "trialsPerOperator": 7,
+  "operators": 3,
+  "target": 0.95,
+  "arms": [
+   {
+    "name": "Striker, hinge-down base",
+    "passed": 21,
+    "of": 21,
+    "exact": true
+   },
+   {
+    "name": "Striker, hinge-up base",
+    "passed": 20,
+    "of": 21,
+    "exact": true
+   },
+   {
+    "name": "Hand flicking",
+    "passed": 12,
+    "of": 21,
+    "exact": false
+   }
+  ]
+ },
+ "survey": {
+  "scale": "1 = worst, 5 = best",
+  "n": 10,
+  "flicking": [
+   2,
+   2,
+   2,
+   1,
+   1,
+   2,
+   1,
+   2,
+   1,
+   2
+  ],
+  "striker": [
+   5,
+   5,
+   5,
+   4,
+   4,
+   2,
+   5,
+   5,
+   4,
+   3
+  ],
+  "attach": [
+   5,
+   4,
+   4,
+   3,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ]
+ }
+}

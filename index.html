@@ -51,6 +51,8 @@
   .plate:hover::before, .plate:focus-visible::before { opacity: 1; }
   .plate .thumb { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 12px 6px; min-width: 0; transition: border-color 200ms, transform 300ms var(--ease-out); }
   .plate:hover .thumb { border-color: var(--ink-3); transform: translateY(-2px); }
+  .plate .thumb.photo { padding: 8px 8px 6px; }
+  .plate .thumb.photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 62%; border-radius: 6px; }
   .plate .thumb .t { font-family: var(--font-display); font-size: 0.74rem; line-height: 1.4; color: var(--ink-3); margin: 6px 4px 4px; }
   .plate h3 { font-size: 1.35rem; font-stretch: 108%; margin: 6px 0 10px; line-height: 1.2; }
   .plate p { color: var(--ink-2); margin-bottom: 12px; }
@@ -106,12 +108,22 @@
   </section>
 
   <section id="projects">
-    <div class="sec-head"><h2>Projects</h2><span class="label">Optimization, simulation, medicine</span></div>
+    <div class="sec-head"><h2>Projects</h2><span class="label">Things I have built and modeled</span></div>
+
+    <a class="plate" href="striker.html">
+      <div class="thumb photo"><img src="assets/projects/striker/prototype-printed.jpg" alt="A hand holding a 3D-printed green sleeve with an orange hinged arm and a syringe seated in it" width="900" height="1374" loading="lazy"><div class="t">The first printed prototype. One press of the lever gives the syringe one tap.</div></div>
+      <div class="text">
+        <div class="eyebrow">01 · Engineering design</div>
+        <h3>A spring-loaded striker that clears air bubbles from syringes</h3>
+        <p>A handheld device for a Duke Neurosurgery client that replaces flicking a syringe by hand with the same tap on every press. Across three operators it cleared bubbles in 41 of 42 trials, where hand flicking failed for all three. A small computer vision tool measures the leftover air from a phone photo.</p>
+        <div class="meta"><span><b>Methods</b> Pugh matrices, CAD and 3D printing, structured testing, OpenCV</span><span class="go">Read the write-up <span class="arr" aria-hidden="true">→</span></span></div>
+      </div>
+    </a>
 
     <a class="plate" href="virus.html">
       <div class="thumb"><div class="scene-box" id="t1" data-aria="Animated illustration of the model"></div><div class="t">Virions reach target cells one at a time. Most are cleared; occasionally a lineage takes hold.</div></div>
       <div class="text">
-        <div class="eyebrow">01 · Virology</div>
+        <div class="eyebrow">02 · Simulation</div>
         <h3>Why most HIV exposures never become infections</h3>
         <p>Simulates the first days of HIV infection with exact Gillespie simulation and stochastic differential equations. Even with R₀ = 8, a single virion starts an infection only 14.6% of the time, and an antibody that blocks 85% of infection events cuts that risk 18-fold. Infections that do take hold reach detectable levels earlier than the deterministic model predicts.</p>
         <div class="meta"><span><b>Methods</b> Gillespie SSA, chemical Langevin SDE (Euler–Maruyama), branching processes</span><span class="go">Read the write-up <span class="arr" aria-hidden="true">→</span></span></div>
